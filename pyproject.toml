@@ -1,0 +1,56 @@
+[project]
+name = "contract-review-agent"
+version = "0.1.0"
+description = "Contract Review Agent over CUAD. Phase 1.1: clause-aware retrieval (BM25 + pgvector + RRF + cross-encoder)."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "bm25s>=0.3.17",
+    "google-genai>=3.11.1",
+    "langgraph>=1.3.4",
+    "langgraph-checkpoint-postgres>=3.3.0",
+    "langsmith>=0.18.0",
+    "numpy>=2.5.5",
+    "openai>=3.73.0",
+    "pgvector>=0.5.1",
+    "psycopg-pool>=3.3.4",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14",
+    "pypdf>=7.4.0",
+    "pystemmer>=3.2.1",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
+]
+
+[project.scripts]
+cra = "contract_review.cli:main"
+
+[tool.uv]
+# Always use uv's own CPython builds (never conda or system Pythons), so every
+# machine resolves the same interpreter. Without this, an active conda base
+# environment was picked up (CPython 3.13.5 from Anaconda).
+python-preference = "only-managed"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "contract_review"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "db: needs the PostgreSQL + pgvector container (docker compose up -d)",
+    "models: loads Hugging Face models (downloaded on first use)",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+docs = [
+    "latex2mathml>=3.81.1",
+    "markdown>=3.11.4",
+    "matplotlib>=3.11.2",
+]

@@ -1,0 +1,20 @@
+# E32 - How many candidates each retriever passes to RRF (bm25_top_k = dense_top_k).
+# Starting point: E01 (50 each). Why: a contract has 42 chunks at the median, so 50 often
+# means "the whole contract"; shorter lists drop weak evidence, longer ones change nothing
+# for most contracts. Only hybrid (C) is scored.
+
+[experiment]
+id = "E32"
+name = "candidate-depth"
+question = "Does the candidate depth per retriever change the fused ranking?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["hybrid"]
+warmup = 10
+
+[sweep]
+"hybrid.bm25_top_k" = [10, 20, 100]
+"hybrid.dense_top_k" = [10, 20, 100]

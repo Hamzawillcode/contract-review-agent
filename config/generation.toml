@@ -1,0 +1,89 @@
+# Generator configuration (Phase 1.3).
+#
+# Behaviour only: no secrets. The API key comes from .env (GEMINI_API_KEY or GOOGLE_API_KEY).
+# The code reads this file via contract_review.generation.settings.load_generation_settings().
+# Experiment files (experiments/generation/configs/G*.toml) override single values with
+# [overrides.<section>] tables, the same mechanism as the Phase 1.2 retrieval experiments.
+
+[llm]
+# "gemini" (default, google-genai) or "openai" (openai SDK, Chat Completions; key OPENAI_API_KEY).
+# With "openai", thinking_budget is ignored; a non-empty thinking_level becomes reasoning_effort.
+provider = "gemini"
+# Generator model. Chosen in Phase 1.3 from `cra gen models` (the models this key can use).
+model = "gemini-2.5-flash"
+# Low temperature: a grounded answer should be the most likely reading of the evidence,
+# not a creative one. 0 is not used because Google recommends against forcing 0 for
+# models that think; 0.2 keeps outputs near-deterministic.
+temperature = 0.2
+# Upper bound on generated tokens (answer JSON). A five-claim answer is about 600 tokens.
+max_output_tokens = 2048
+# Gemini 2.5 models: thinking_budget in tokens (0 = off, -1 = model decides).
+# Gemini 3 models: thinking_level instead ("minimal", "low", "medium", "high").
+# Thinking tokens are billed as output tokens and add latency.
+thinking_budget = 0
+thinking_level = ""
+# Seed for sampling (best effort: the API does not guarantee identical outputs).
+seed = 1234
+# Client-side request handling.
+timeout_seconds = 120
+max_retries = 6            # attempts for 408/429/5xx, with exponential backoff
+max_concurrency = 4        # parallel requests during evaluation runs
+requests_per_minute = 0    # 0 = no client-side limit
+cache_dir = "data/cache/llm"   # responses keyed by a hash of the full request (git-ignored)
+
+[context]
+# Order of evidence chunks in the prompt: "given" keeps the order the caller supplied
+# (retrieval rank, or document order for oracle evidence); "document" sorts by position.
+order = "given"
+# Show each chunk's heading path (e.g. "ARTICLE 5 TERMINATION > 5.2 Notice").
+include_headings = true
+# Show page numbers when the source has pages.
+include_pages = true
+# Show the document title. OFF by default: CUAD titles are file names that contain the
+# document type ("..._Affiliate Agreement"), which would let the model answer
+# "Document Name" questions from metadata instead of from the contract text.
+include_document_title = false
+# Remove text that two chunks share (consecutive parts of one long clause overlap by
+# up to 50 tokens, see config/retrieval.toml [chunking]). The chunk keeps its id; only
+# the repeated prefix is not shown again.
+remove_overlap = false
+# Token budget for the evidence block (estimated as characters / 4). If the evidence is
+# larger, whole chunks are dropped from the end and the drop is recorded; text is never cut.
+max_context_tokens = 12000
+
+[generator]
+# Prompt version from contract_review.generation.prompts.PROMPTS.
+prompt_version = "v2-grounded"
+# "schema": the API constrains decoding to the GroundedAnswer JSON schema.
+# "prompt": the schema is only described in the prompt and the reply is parsed (basic generation).
+output_mode = "schema"
+# After verification: "report" keeps the output as generated and only records problems;
+# "enforce" removes citations that fail verification, then claims left without a citation,
+# and turns an answer with no verified claim into insufficient_evidence.
+verification_policy = "report"
+
+[reflection]
+# "off", "verifier" (revise only when the code-based checks find a problem), or
+# "critique" (the model always reviews its answer against the same evidence once).
+mode = "off"
+# Hard upper bound on revision calls per question. The loop can never exceed it.
+max_revisions = 1
+
+[judge]
+# LLM judge (evaluation only; see src/contract_review/evaluation/generation/judge.py).
+# gemini-2.5-flash (served by gemini-3.5-flash-lite, the generator's own model): the only model on
+# this free-tier key with a usable daily quota (500 requests, shared with the generator).
+# Self-preference bias is therefore possible. It is checked on a sample against a different, larger
+# model, gemini-3.5-flash (served by gemini-3.6-flash), which allows only 20 requests per day and
+# 5 per minute on the free tier (checked 2026-12-18), so it cannot judge whole runs.
+# Rejected: gemini-4-neon/carbon (paid only, HTTP 429 on this key); gemini-2.5-pro and
+# gemini-4-argon (HTTP 404, "no longer available to new users").
+model = "gemini-2.5-flash"
+temperature = 0.0
+max_output_tokens = 8192
+# Thinking: -1 = dynamic (the model decides how much to think). Measured on one judge call:
+# unset gave 0 thinking tokens on all 10 test examples; -1 gave 1,079; 2048 gave 0. A judge
+# should reason before its verdict, so -1 is set explicitly.
+thinking_budget = -1
+seed = 7
+max_concurrency = 4

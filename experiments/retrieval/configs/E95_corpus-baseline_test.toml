@@ -1,0 +1,19 @@
+# E95 - FINAL TEST, corpus-wide setting: one query per category (41), searching all 102 test
+# contracts with no single-contract filter. Phase 1.1 configuration (as E00).
+# Relevant = every test-contract chunk overlapping an expert span of that category.
+
+[experiment]
+id = "E95"
+name = "corpus-baseline"
+question = "How well does the Phase 1.1 configuration find a category's clauses across a 102-contract portfolio?"
+
+[eval]
+split = "test"
+setting = "corpus"
+formulation = "cuad_question"
+systems = ["bm25", "dense", "hybrid", "rerank"]
+warmup = 3
+
+# The Phase 1.1 value; Phase 1.2 changed the default to 20 (E40).
+[overrides.rerank]
+candidates = 30

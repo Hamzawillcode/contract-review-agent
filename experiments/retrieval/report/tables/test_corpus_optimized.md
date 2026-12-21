@@ -1,0 +1,7 @@
+| Configuration | precision@1 | precision@5 | precision@10 | recall@30 | mrr@10 | ndcg@10 | Median ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Random ranking (expected) | 0.007 <small>[0.006, 0.009]</small> | 0.007 <small>[0.006, 0.009]</small> | 0.007 <small>[0.006, 0.009]</small> | 0.005 <small>[0.005, 0.005]</small> | 0.021 <small>[0.016, 0.026]</small> | 0.007 <small>[0.006, 0.009]</small> | – | – |
+| A: BM25 | 0.500 <small>[0.350, 0.650]</small> | 0.445 <small>[0.325, 0.565]</small> | 0.418 <small>[0.315, 0.522]</small> | 0.289 <small>[0.216, 0.371]</small> | 0.603 <small>[0.467, 0.733]</small> | 0.444 <small>[0.332, 0.556]</small> | 35.6 | 38.6 |
+| B: Dense (BGE) | 0.650 <small>[0.500, 0.800]</small> | 0.450 <small>[0.355, 0.555]</small> | 0.392 <small>[0.300, 0.493]</small> | 0.230 <small>[0.178, 0.293]</small> | 0.721 <small>[0.594, 0.844]</small> | 0.444 <small>[0.349, 0.547]</small> | 46.1 | 49.8 |
+| C: Hybrid (RRF) | 0.575 <small>[0.425, 0.725]</small> | 0.525 <small>[0.410, 0.640]</small> | 0.450 <small>[0.350, 0.548]</small> | 0.293 <small>[0.225, 0.370]</small> | 0.678 <small>[0.555, 0.797]</small> | 0.491 <small>[0.388, 0.596]</small> | 82.3 | 87.2 |
+| D: Hybrid + cross-encoder | 0.675 <small>[0.525, 0.825]</small> | 0.535 <small>[0.425, 0.645]</small> | 0.470 <small>[0.370, 0.570]</small> | 0.234 <small>[0.172, 0.305]</small> | 0.735 <small>[0.611, 0.859]</small> | 0.518 <small>[0.411, 0.620]</small> | 196.1 | 215.4 |

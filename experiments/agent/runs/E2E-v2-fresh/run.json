@@ -1,0 +1,69 @@
+{
+ "run": "E2E-v2-fresh",
+ "split": "test",
+ "seed": 20261218,
+ "skip": 5,
+ "explicit_documents": false,
+ "contracts": [
+  "cuad-impcotechnologiesinc-04-15-2003-ex-10-65-joint-venture-agreement",
+  "cuad-ebixinc-20010515-10-q-ex-10-3-4049767-ex-10-3-co-branding-agreement",
+  "cuad-ideanomicsinc-20151124-8-k-ex-10-2-9354744-ex-10-2-content-license-agreement",
+  "cuad-chipmostechnologiesbermudaltd-04-18-2016-ex-4-72-strategic-alliance-agreement",
+  "cuad-rmrgroupinc-01-22-2020-ex-99-1-joint-filing-agreement"
+ ],
+ "modes": [
+  "rag",
+  "long_context"
+ ],
+ "agent_settings": {
+  "root": "/Users/hamzarouf/Desktop/contract-review-agent",
+  "mode": "rag",
+  "retrieval_method": "rerank",
+  "top_k": "5",
+  "candidates": "20",
+  "max_concurrency": "4",
+  "clause_types_path": "/Users/hamzarouf/Desktop/contract-review-agent/config/clause_types.json",
+  "playbook_path": "/Users/hamzarouf/Desktop/contract-review-agent/config/playbook.toml",
+  "reports_dir": "/Users/hamzarouf/Desktop/contract-review-agent/outputs/agent",
+  "long_context": "{'max_context_tokens': 250000, 'max_output_tokens': 32768, 'max_revisions': 1}",
+  "pricing": "{'input': 0.3, 'output': 2.5}",
+  "model_pricing": "{'gpt-4.1-mini': {'input': 0.4, 'output': 1.6}, 'gpt-4.1': {'input': 2.0, 'output': 8.0}, 'gpt-5.4-mini': {'input': 0.75, 'output': 4.5}}",
+  "presence_check": "True"
+ },
+ "generation_settings": {
+  "llm": {
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "temperature": 0.2,
+   "max_output_tokens": 2048,
+   "thinking_budget": 0,
+   "thinking_level": "",
+   "seed": 1234,
+   "timeout_seconds": 120,
+   "max_retries": 6,
+   "max_concurrency": 4,
+   "requests_per_minute": 0,
+   "cache_dir": "data/cache/llm"
+  },
+  "context": {
+   "order": "given",
+   "include_headings": true,
+   "include_pages": true,
+   "include_document_title": false,
+   "remove_overlap": false,
+   "max_context_tokens": 12000
+  },
+  "generator": {
+   "prompt_version": "v1-baseline",
+   "output_mode": "prompt",
+   "verification_policy": "enforce"
+  },
+  "reflection": {
+   "mode": "verifier",
+   "max_revisions": 2
+  }
+ },
+ "generation_fingerprint": "b39af21ec941fd4f",
+ "playbook": "Default commercial playbook v1",
+ "started_at": "2026-12-19T15:00:40"
+}

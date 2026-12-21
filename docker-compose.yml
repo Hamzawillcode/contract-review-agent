@@ -1,0 +1,38 @@
+# PostgreSQL 17 + pgvector 0.8.1 for the Contract Review Agent.
+#
+#   docker compose up -d       start (creates the container and volume on first run)
+#   docker compose ps          status and health
+#   docker compose stop        stop; data stays in the named volume
+#   docker compose down -v     remove container AND data volume (destructive)
+#
+# Credentials come from .env (git-ignored; template in .env.example).
+# Bound to 127.0.0.1 only, so the database is not reachable from the network.
+# Port 5434 because 5432 (Homebrew PostgreSQL) and 5433 (another project) are taken.
+
+name: contract-review-agent
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17
+    container_name: contract-review-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-contract_review}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - contract_review_pgdata:/var/lib/postgresql/data
+    # Docker gives containers only 64 MB of /dev/shm by default. PostgreSQL's parallel
+    # index builds put maintenance_work_mem (512 MB for our HNSW build) in shared memory,
+    # so the default fails with "could not resize shared memory segment ... No space left".
+    shm_size: 1gb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  contract_review_pgdata:

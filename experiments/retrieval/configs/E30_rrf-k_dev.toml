@@ -1,0 +1,20 @@
+# E30 - The RRF constant k.  RRF(chunk) = sum over lists of weight / (k + rank).
+# Starting point: E01 (k = 60, from Cormack et al. 2009, tuned on TREC web runs).
+# Why: a small k makes the top few ranks of each list dominate; a large k flattens the curve
+# so that agreement between the two lists matters more than position. Per-contract lists are
+# short (about 40 chunks), unlike TREC's 1,000-document runs. Only hybrid (C) is scored.
+
+[experiment]
+id = "E30"
+name = "rrf-k"
+question = "Which RRF constant k fuses BM25 and dense rankings of one contract best?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["hybrid"]
+warmup = 10
+
+[sweep]
+"hybrid.rrf_k" = [1, 10, 30, 100]

@@ -1,0 +1,69 @@
+# Contract review agent (LangGraph). Behaviour only: no secrets.
+# Read by contract_review.agent.settings.load_agent_settings().
+
+[agent]
+# Clause extraction approach:
+#   "rag"          per clause type: hybrid retrieval + cross-encoder rerank (Phase 1.2 system D),
+#                  then the grounded generator on the top_k chunks (41 model calls per contract)
+#   "long_context" one model call per contract: the whole contract and all 41 clause types
+mode = "rag"
+retrieval_method = "rerank"
+top_k = 5
+candidates = 20
+# Parallel clause extractions (LangGraph runs the 41 branches with this concurrency).
+max_concurrency = 4
+clause_types = "config/clause_types.json"
+playbook = "config/playbook.toml"
+reports_dir = "outputs/agent"
+
+# Generator settings for the agent, applied on top of config/generation.toml: the configuration
+# measured on the dev set (Phase 1.3 G05): v1 prompt, JSON described in the prompt; quotes verified
+# in code; up to two self-reflection revisions when the verifier finds a problem; claims whose quotes
+# still fail are removed (enforce), so an answer without a verified quote becomes "not found".
+# The v2 prompt with schema-constrained output (G01/G02) could not be completed on dev within the
+# free-tier quota; on the 53 dev questions G01 did run, results were mixed (see EXPERIMENT_LOG.md).
+[generation.generator]
+prompt_version = "v1-baseline"
+output_mode = "prompt"
+verification_policy = "enforce"
+
+[generation.reflection]
+mode = "verifier"
+max_revisions = 2
+
+[long_context]
+# The whole contract is sent; the longest CUAD contract is about 85k tokens (characters / 4).
+max_context_tokens = 250000
+max_output_tokens = 32768
+# Self-reflection for long context: when quotes fail verification, one more call shows the model the
+# verifier's findings for just those clause types (0 = off, the E2E-v1 behaviour).
+max_revisions = 1
+
+[presence_check]
+# One extra call per contract after extraction (both modes): each clause type reported present is
+# re-checked from its definition, the answer and its verified quotes; findings whose quotes exclude
+# or deny the clause (e.g. "no third-party beneficiaries") become absent. Added after the E2E-v1
+# error analysis (EXP-109); false = the E2E-v1 behaviour.
+enabled = true
+
+[pricing]
+# USD per 1M tokens, used for the cost estimates. Assumption: the listed price of
+# gemini-3.5-flash-lite (the model that served every gemini-2.5-flash request on this key;
+# pricing page read 2026-12-17). Thinking tokens are billed as output.
+input = 0.30
+output = 2.50
+
+# Per-model prices for runs on another provider (`cra agent eval --provider openai --model M`).
+# OpenAI Standard-tier list prices, read from developers.openai.com/api/docs/pricing on 2026-12-18.
+# Cached-input discounts are not applied, so OpenAI costs are upper bounds, like the Gemini ones.
+[pricing.models."gpt-4.1-mini"]
+input = 0.40
+output = 1.60
+
+[pricing.models."gpt-4.1"]
+input = 2.00
+output = 8.00
+
+[pricing.models."gpt-5.4-mini"]
+input = 0.75
+output = 4.50

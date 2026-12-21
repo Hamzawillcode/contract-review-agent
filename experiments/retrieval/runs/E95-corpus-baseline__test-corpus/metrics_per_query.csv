@@ -1,0 +1,201 @@
+query_id,cluster,category,system,n_relevant,n_candidates,n_retrieved,first_relevant_rank,latency_ms,precision@1,precision@5,precision@10,recall@30,mrr@10,ndcg@10
+corpus::test::Affiliate License-Licensee,corpus::test::Affiliate License-Licensee,Affiliate License-Licensee,hybrid,22,6437,73,1,70.18404197879136,1.0,0.2,0.1,0.09090909090909091,1.0,0.22009176629808017
+corpus::test::Affiliate License-Licensee,corpus::test::Affiliate License-Licensee,Affiliate License-Licensee,rerank,22,6437,30,3,232.2476669214666,0.0,0.4,0.2,0.09090909090909091,0.3333333333333333,0.20483424751859086
+corpus::test::Affiliate License-Licensee,corpus::test::Affiliate License-Licensee,Affiliate License-Licensee,bm25,22,6437,50,1,36.54262505006045,1.0,0.2,0.1,0.13636363636363635,1.0,0.22009176629808017
+corpus::test::Affiliate License-Licensee,corpus::test::Affiliate License-Licensee,Affiliate License-Licensee,dense,22,6437,50,4,33.126791939139366,0.0,0.2,0.1,0.18181818181818182,0.25,0.09478836436955078
+corpus::test::Affiliate License-Licensor,corpus::test::Affiliate License-Licensor,Affiliate License-Licensor,hybrid,17,6437,72,1,61.643832945264876,1.0,0.2,0.1,0.058823529411764705,1.0,0.22009176629808017
+corpus::test::Affiliate License-Licensor,corpus::test::Affiliate License-Licensor,Affiliate License-Licensor,rerank,17,6437,30,3,219.46416597347707,0.0,0.2,0.1,0.058823529411764705,0.3333333333333333,0.11004588314904008
+corpus::test::Affiliate License-Licensor,corpus::test::Affiliate License-Licensor,Affiliate License-Licensor,bm25,17,6437,50,5,29.887499986216426,0.0,0.2,0.1,0.058823529411764705,0.2,0.08514311764162098
+corpus::test::Affiliate License-Licensor,corpus::test::Affiliate License-Licensor,Affiliate License-Licensor,dense,17,6437,50,1,31.373457983136177,1.0,0.2,0.1,0.058823529411764705,1.0,0.22009176629808017
+corpus::test::Agreement Date,corpus::test::Agreement Date,Agreement Date,hybrid,93,6437,97,8,52.773040952160954,0.0,0.0,0.2,0.043010752688172046,0.125,0.13305201013572898
+corpus::test::Agreement Date,corpus::test::Agreement Date,Agreement Date,rerank,93,6437,30,25,187.23770696669817,0.0,0.0,0.0,0.043010752688172046,0.0,0.0
+corpus::test::Agreement Date,corpus::test::Agreement Date,Agreement Date,bm25,93,6437,50,3,23.51437497418374,0.0,0.4,0.2,0.03225806451612903,0.3333333333333333,0.19518900079066107
+corpus::test::Agreement Date,corpus::test::Agreement Date,Agreement Date,dense,93,6437,50,5,28.829333023168147,0.0,0.2,0.1,0.010752688172043012,0.2,0.08514311764162098
+corpus::test::Anti-Assignment,corpus::test::Anti-Assignment,Anti-Assignment,hybrid,98,6437,82,1,76.88000006601214,1.0,1.0,1.0,0.2653061224489796,1.0,1.0
+corpus::test::Anti-Assignment,corpus::test::Anti-Assignment,Anti-Assignment,rerank,98,6437,30,1,228.44645811710507,1.0,1.0,1.0,0.2653061224489796,1.0,1.0
+corpus::test::Anti-Assignment,corpus::test::Anti-Assignment,Anti-Assignment,bm25,98,6437,50,1,23.433417081832886,1.0,0.8,0.7,0.20408163265306123,1.0,0.7312625444731046
+corpus::test::Anti-Assignment,corpus::test::Anti-Assignment,Anti-Assignment,dense,98,6437,50,1,53.032082971185446,1.0,1.0,1.0,0.2755102040816326,1.0,1.0
+corpus::test::Audit Rights,corpus::test::Audit Rights,Audit Rights,hybrid,70,6437,77,1,106.47008311934769,1.0,0.8,0.9,0.3142857142857143,1.0,0.8899541168509599
+corpus::test::Audit Rights,corpus::test::Audit Rights,Audit Rights,rerank,70,6437,30,1,270.76199918519706,1.0,0.6,0.8,0.3142857142857143,1.0,0.8200685179888282
+corpus::test::Audit Rights,corpus::test::Audit Rights,Audit Rights,bm25,70,6437,50,1,48.28670807182789,1.0,1.0,0.9,0.38571428571428573,1.0,0.9363792118010481
+corpus::test::Audit Rights,corpus::test::Audit Rights,Audit Rights,dense,70,6437,50,2,57.674292009323835,0.0,0.8,0.8,0.2571428571428571,0.5,0.7136540102475307
+corpus::test::Cap On Liability,corpus::test::Cap On Liability,Cap On Liability,hybrid,89,6437,85,1,94.3599590100348,1.0,1.0,0.9,0.2247191011235955,1.0,0.9266360779006398
+corpus::test::Cap On Liability,corpus::test::Cap On Liability,Cap On Liability,rerank,89,6437,30,1,256.0005009872839,1.0,1.0,1.0,0.2247191011235955,1.0,1.0
+corpus::test::Cap On Liability,corpus::test::Cap On Liability,Cap On Liability,bm25,89,6437,50,1,42.99462493509054,1.0,0.8,0.7,0.1797752808988764,1.0,0.7753366239771083
+corpus::test::Cap On Liability,corpus::test::Cap On Liability,Cap On Liability,dense,89,6437,50,1,50.745542044751346,1.0,0.8,0.8,0.20224719101123595,1.0,0.8486026589039899
+corpus::test::Change Of Control,corpus::test::Change Of Control,Change Of Control,hybrid,46,6437,86,1,78.71641591191292,1.0,0.6,0.6,0.2826086956521739,1.0,0.6429424283490954
+corpus::test::Change Of Control,corpus::test::Change Of Control,Change Of Control,rerank,46,6437,30,1,273.4387079253793,1.0,0.6,0.5,0.2826086956521739,1.0,0.5837154733670048
+corpus::test::Change Of Control,corpus::test::Change Of Control,Change Of Control,bm25,46,6437,50,1,31.761916005052626,1.0,0.4,0.3,0.2608695652173913,1.0,0.3746661058764784
+corpus::test::Change Of Control,corpus::test::Change Of Control,Change Of Control,dense,46,6437,50,1,46.261249925009906,1.0,0.8,0.6,0.15217391304347827,1.0,0.6816808362189437
+corpus::test::Competitive Restriction Exception,corpus::test::Competitive Restriction Exception,Competitive Restriction Exception,hybrid,22,6437,93,5,114.75620802957565,0.0,0.2,0.2,0.22727272727272727,0.2,0.1635413866202963
+corpus::test::Competitive Restriction Exception,corpus::test::Competitive Restriction Exception,Competitive Restriction Exception,rerank,22,6437,30,8,298.80029102787375,0.0,0.0,0.2,0.22727272727272727,0.125,0.13568544539116628
+corpus::test::Competitive Restriction Exception,corpus::test::Competitive Restriction Exception,Competitive Restriction Exception,bm25,22,6437,50,16,24.86695791594684,0.0,0.0,0.0,0.18181818181818182,0.0,0.0
+corpus::test::Competitive Restriction Exception,corpus::test::Competitive Restriction Exception,Competitive Restriction Exception,dense,22,6437,50,3,88.93600001465529,0.0,0.4,0.3,0.2727272727272727,0.3333333333333333,0.26462022272743835
+corpus::test::Covenant Not To Sue,corpus::test::Covenant Not To Sue,Covenant Not To Sue,hybrid,42,6437,93,2,69.28737496491522,0.0,0.4,0.2,0.09523809523809523,0.5,0.23365080824310533
+corpus::test::Covenant Not To Sue,corpus::test::Covenant Not To Sue,Covenant Not To Sue,rerank,42,6437,30,7,243.00399993080646,0.0,0.0,0.2,0.09523809523809523,0.14285714285714285,0.13961814555374907
+corpus::test::Covenant Not To Sue,corpus::test::Covenant Not To Sue,Covenant Not To Sue,bm25,42,6437,50,6,24.176167091354728,0.0,0.0,0.2,0.09523809523809523,0.16666666666666666,0.15176219107803537
+corpus::test::Covenant Not To Sue,corpus::test::Covenant Not To Sue,Covenant Not To Sue,dense,42,6437,50,6,44.67754194047302,0.0,0.0,0.1,0.047619047619047616,0.16666666666666666,0.07839826897867533
+corpus::test::Document Name,corpus::test::Document Name,Document Name,hybrid,102,6437,98,22,75.01462590880692,0.0,0.0,0.0,0.00980392156862745,0.0,0.0
+corpus::test::Document Name,corpus::test::Document Name,Document Name,rerank,102,6437,30,25,220.35379300359637,0.0,0.0,0.0,0.00980392156862745,0.0,0.0
+corpus::test::Document Name,corpus::test::Document Name,Document Name,bm25,102,6437,50,20,30.24204191751778,0.0,0.0,0.0,0.00980392156862745,0.0,0.0
+corpus::test::Document Name,corpus::test::Document Name,Document Name,dense,102,6437,50,11,44.11529190838337,0.0,0.0,0.0,0.00980392156862745,0.0,0.0
+corpus::test::Effective Date,corpus::test::Effective Date,Effective Date,hybrid,87,6437,97,1,71.784125873819,1.0,0.4,0.4,0.09195402298850575,1.0,0.5009732673492617
+corpus::test::Effective Date,corpus::test::Effective Date,Effective Date,rerank,87,6437,30,1,202.41250097751617,1.0,0.6,0.3,0.09195402298850575,1.0,0.424926013816671
+corpus::test::Effective Date,corpus::test::Effective Date,Effective Date,bm25,87,6437,50,2,27.072625001892447,0.0,0.4,0.5,0.09195402298850575,0.5,0.4330549290057019
+corpus::test::Effective Date,corpus::test::Effective Date,Effective Date,dense,87,6437,50,1,44.163916958495975,1.0,0.6,0.3,0.09195402298850575,1.0,0.424926013816671
+corpus::test::Exclusivity,corpus::test::Exclusivity,Exclusivity,hybrid,66,6437,97,1,90.3654599096626,1.0,0.2,0.2,0.10606060606060606,1.0,0.2863459897524692
+corpus::test::Exclusivity,corpus::test::Exclusivity,Exclusivity,rerank,66,6437,30,1,292.0215439517051,1.0,0.6,0.4,0.10606060606060606,1.0,0.46945447024602915
+corpus::test::Exclusivity,corpus::test::Exclusivity,Exclusivity,bm25,66,6437,50,13,36.56291693914682,0.0,0.0,0.0,0.030303030303030304,0.0,0.0
+corpus::test::Exclusivity,corpus::test::Exclusivity,Exclusivity,dense,66,6437,50,3,53.1360839959234,0.0,0.6,0.6,0.10606060606060606,0.3333333333333333,0.4892835987503298
+corpus::test::Expiration Date,corpus::test::Expiration Date,Expiration Date,hybrid,81,6437,87,1,73.26583401300013,1.0,1.0,0.8,0.2222222222222222,1.0,0.8572048559638626
+corpus::test::Expiration Date,corpus::test::Expiration Date,Expiration Date,rerank,81,6437,30,2,216.4894170127809,0.0,0.8,0.8,0.2222222222222222,0.5,0.7065443116025597
+corpus::test::Expiration Date,corpus::test::Expiration Date,Expiration Date,bm25,81,6437,50,1,26.637834031134844,1.0,0.4,0.5,0.16049382716049382,1.0,0.5166851630541055
+corpus::test::Expiration Date,corpus::test::Expiration Date,Expiration Date,dense,81,6437,50,1,46.0792500525713,1.0,1.0,1.0,0.2962962962962963,1.0,1.0
+corpus::test::Governing Law,corpus::test::Governing Law,Governing Law,hybrid,90,6437,70,1,98.54708390776068,1.0,1.0,1.0,0.32222222222222224,1.0,1.0
+corpus::test::Governing Law,corpus::test::Governing Law,Governing Law,rerank,90,6437,30,1,221.16341686341912,1.0,1.0,1.0,0.32222222222222224,1.0,1.0
+corpus::test::Governing Law,corpus::test::Governing Law,Governing Law,bm25,90,6437,50,1,47.57774993777275,1.0,1.0,0.9,0.25555555555555554,1.0,0.9216017310213246
+corpus::test::Governing Law,corpus::test::Governing Law,Governing Law,dense,90,6437,50,1,50.468584056943655,1.0,1.0,1.0,0.32222222222222224,1.0,1.0
+corpus::test::Insurance,corpus::test::Insurance,Insurance,hybrid,67,6437,77,1,86.72908297739923,1.0,1.0,0.9,0.34328358208955223,1.0,0.933745776545611
+corpus::test::Insurance,corpus::test::Insurance,Insurance,rerank,67,6437,30,1,237.5907489331439,1.0,0.6,0.8,0.34328358208955223,1.0,0.7663491917568945
+corpus::test::Insurance,corpus::test::Insurance,Insurance,bm25,67,6437,50,1,40.197249967604876,1.0,0.8,0.9,0.29850746268656714,1.0,0.8611375561264454
+corpus::test::Insurance,corpus::test::Insurance,Insurance,dense,67,6437,50,1,45.93283298891038,1.0,1.0,0.9,0.2835820895522388,1.0,0.9266360779006398
+corpus::test::Ip Ownership Assignment,corpus::test::Ip Ownership Assignment,Ip Ownership Assignment,hybrid,49,6437,82,2,88.03095808252692,0.0,0.2,0.2,0.061224489795918366,0.5,0.2082936658103318
+corpus::test::Ip Ownership Assignment,corpus::test::Ip Ownership Assignment,Ip Ownership Assignment,rerank,49,6437,30,15,237.80187510419637,0.0,0.0,0.0,0.061224489795918366,0.0,0.0
+corpus::test::Ip Ownership Assignment,corpus::test::Ip Ownership Assignment,Ip Ownership Assignment,bm25,49,6437,50,3,38.97812496870756,0.0,0.2,0.1,0.08163265306122448,0.3333333333333333,0.11004588314904008
+corpus::test::Ip Ownership Assignment,corpus::test::Ip Ownership Assignment,Ip Ownership Assignment,dense,49,6437,50,4,48.413375043310225,0.0,0.2,0.2,0.08163265306122448,0.25,0.1584091525685025
+corpus::test::Irrevocable Or Perpetual License,corpus::test::Irrevocable Or Perpetual License,Irrevocable Or Perpetual License,hybrid,22,6437,89,1,84.88758408930153,1.0,1.0,0.9,0.7272727272727273,1.0,0.933745776545611
+corpus::test::Irrevocable Or Perpetual License,corpus::test::Irrevocable Or Perpetual License,Irrevocable Or Perpetual License,rerank,22,6437,30,1,259.58604202605784,1.0,1.0,0.8,0.7272727272727273,1.0,0.8579809428223729
+corpus::test::Irrevocable Or Perpetual License,corpus::test::Irrevocable Or Perpetual License,Irrevocable Or Perpetual License,bm25,22,6437,50,1,35.89995903894305,1.0,1.0,1.0,0.7727272727272727,1.0,1.0
+corpus::test::Irrevocable Or Perpetual License,corpus::test::Irrevocable Or Perpetual License,Irrevocable Or Perpetual License,dense,22,6437,50,1,48.33387502003461,1.0,0.4,0.3,0.3181818181818182,1.0,0.388244052766991
+corpus::test::Joint Ip Ownership,corpus::test::Joint Ip Ownership,Joint Ip Ownership,hybrid,10,6437,84,1,77.15733197983354,1.0,0.6,0.4,0.5,1.0,0.5321408435198608
+corpus::test::Joint Ip Ownership,corpus::test::Joint Ip Ownership,Joint Ip Ownership,rerank,10,6437,30,2,233.71499893255532,0.0,0.6,0.3,0.5,0.5,0.3340514446642156
+corpus::test::Joint Ip Ownership,corpus::test::Joint Ip Ownership,Joint Ip Ownership,bm25,10,6437,50,1,30.20466596353799,1.0,0.6,0.4,0.5,1.0,0.538431315257452
+corpus::test::Joint Ip Ownership,corpus::test::Joint Ip Ownership,Joint Ip Ownership,dense,10,6437,50,1,46.377790975384414,1.0,0.6,0.3,0.4,1.0,0.4440973278132557
+corpus::test::License Grant,corpus::test::License Grant,License Grant,hybrid,115,6437,89,1,85.07016708608717,1.0,1.0,0.6,0.06956521739130435,1.0,0.7183627972686238
+corpus::test::License Grant,corpus::test::License Grant,License Grant,rerank,115,6437,30,2,227.631917106919,0.0,0.6,0.5,0.06956521739130435,0.5,0.4634464183177906
+corpus::test::License Grant,corpus::test::License Grant,License Grant,bm25,115,6437,50,3,37.627333076670766,0.0,0.4,0.3,0.0782608695652174,0.3333333333333333,0.25880978898961277
+corpus::test::License Grant,corpus::test::License Grant,License Grant,dense,115,6437,50,3,46.82387493085116,0.0,0.2,0.2,0.05217391304347826,0.3333333333333333,0.17630010660342912
+corpus::test::Liquidated Damages,corpus::test::Liquidated Damages,Liquidated Damages,hybrid,21,6437,81,1,86.42325003165752,1.0,0.6,0.4,0.2857142857142857,1.0,0.5326208815196265
+corpus::test::Liquidated Damages,corpus::test::Liquidated Damages,Liquidated Damages,rerank,21,6437,30,1,242.91187501512468,1.0,0.8,0.6,0.2857142857142857,1.0,0.7019727018777484
+corpus::test::Liquidated Damages,corpus::test::Liquidated Damages,Liquidated Damages,bm25,21,6437,50,2,37.18166705220938,0.0,0.6,0.3,0.23809523809523808,0.5,0.3187939258847263
+corpus::test::Liquidated Damages,corpus::test::Liquidated Damages,Liquidated Damages,dense,21,6437,50,1,48.60895802266896,1.0,0.6,0.4,0.2857142857142857,1.0,0.5321408435198608
+corpus::test::Minimum Commitment,corpus::test::Minimum Commitment,Minimum Commitment,hybrid,77,6437,93,1,83.1757498672232,1.0,1.0,0.7,0.19480519480519481,1.0,0.7859162856301583
+corpus::test::Minimum Commitment,corpus::test::Minimum Commitment,Minimum Commitment,rerank,77,6437,30,6,264.69995791558176,0.0,0.0,0.5,0.19480519480519481,0.16666666666666666,0.3510684246681534
+corpus::test::Minimum Commitment,corpus::test::Minimum Commitment,Minimum Commitment,bm25,77,6437,50,1,34.21029192395508,1.0,0.8,0.9,0.23376623376623376,1.0,0.914856882358379
+corpus::test::Minimum Commitment,corpus::test::Minimum Commitment,Minimum Commitment,dense,77,6437,50,3,48.337124986574054,0.0,0.2,0.2,0.1038961038961039,0.3333333333333333,0.1884441521277154
+corpus::test::Most Favored Nation,corpus::test::Most Favored Nation,Most Favored Nation,hybrid,3,6437,94,35,71.71079108957201,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::Most Favored Nation,corpus::test::Most Favored Nation,Most Favored Nation,rerank,3,6437,30,,238.30654111225158,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::Most Favored Nation,corpus::test::Most Favored Nation,Most Favored Nation,bm25,3,6437,50,19,25.67120804451406,0.0,0.0,0.0,0.3333333333333333,0.0,0.0
+corpus::test::Most Favored Nation,corpus::test::Most Favored Nation,Most Favored Nation,dense,3,6437,50,,45.542042003944516,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::No-Solicit Of Customers,corpus::test::No-Solicit Of Customers,No-Solicit Of Customers,hybrid,14,6437,95,9,79.19204095378518,0.0,0.0,0.1,0.07142857142857142,0.1111111111111111,0.06625422345438903
+corpus::test::No-Solicit Of Customers,corpus::test::No-Solicit Of Customers,No-Solicit Of Customers,rerank,14,6437,30,7,244.01529098395258,0.0,0.0,0.1,0.07142857142857142,0.14285714285714285,0.07336392209936005
+corpus::test::No-Solicit Of Customers,corpus::test::No-Solicit Of Customers,No-Solicit Of Customers,bm25,14,6437,50,48,32.48325001914054,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::No-Solicit Of Customers,corpus::test::No-Solicit Of Customers,No-Solicit Of Customers,dense,14,6437,50,2,46.06970795430243,0.0,0.2,0.1,0.21428571428571427,0.5,0.13886244387355454
+corpus::test::No-Solicit Of Employees,corpus::test::No-Solicit Of Employees,No-Solicit Of Employees,hybrid,14,6437,87,1,86.93979296367615,1.0,0.8,0.7,0.6428571428571429,1.0,0.7695261902392828
+corpus::test::No-Solicit Of Employees,corpus::test::No-Solicit Of Employees,No-Solicit Of Employees,rerank,14,6437,30,1,257.3095429688692,1.0,1.0,0.5,0.6428571428571429,1.0,0.6489315753318465
+corpus::test::No-Solicit Of Employees,corpus::test::No-Solicit Of Employees,No-Solicit Of Employees,bm25,14,6437,50,1,37.9505839664489,1.0,1.0,0.6,0.6428571428571429,1.0,0.7273298443105218
+corpus::test::No-Solicit Of Employees,corpus::test::No-Solicit Of Employees,No-Solicit Of Employees,dense,14,6437,50,1,48.396792029961944,1.0,0.8,0.6,0.42857142857142855,1.0,0.6618313225363274
+corpus::test::Non-Compete,corpus::test::Non-Compete,Non-Compete,hybrid,49,6437,89,1,87.03791606239974,1.0,0.6,0.4,0.22448979591836735,1.0,0.4789015552876929
+corpus::test::Non-Compete,corpus::test::Non-Compete,Non-Compete,rerank,49,6437,30,2,253.4815000835806,0.0,0.4,0.2,0.22448979591836735,0.5,0.2489083270225946
+corpus::test::Non-Compete,corpus::test::Non-Compete,Non-Compete,bm25,49,6437,50,2,37.669750046916306,0.0,0.4,0.3,0.12244897959183673,0.5,0.30240383049385083
+corpus::test::Non-Compete,corpus::test::Non-Compete,Non-Compete,dense,49,6437,50,2,48.77766594290733,0.0,0.8,0.6,0.1836734693877551,0.5,0.5716349530699036
+corpus::test::Non-Disparagement,corpus::test::Non-Disparagement,Non-Disparagement,hybrid,11,6437,93,1,80.95637487713248,1.0,0.6,0.5,0.5454545454545454,1.0,0.5861163849908828
+corpus::test::Non-Disparagement,corpus::test::Non-Disparagement,Non-Disparagement,rerank,11,6437,30,1,225.6173329660669,1.0,0.6,0.3,0.5454545454545454,1.0,0.41528076708874123
+corpus::test::Non-Disparagement,corpus::test::Non-Disparagement,Non-Disparagement,bm25,11,6437,50,3,36.343333893455565,0.0,0.6,0.6,0.6363636363636364,0.3333333333333333,0.5111707781750244
+corpus::test::Non-Disparagement,corpus::test::Non-Disparagement,Non-Disparagement,dense,11,6437,50,1,44.209707994014025,1.0,0.4,0.3,0.36363636363636365,1.0,0.43735247915031
+corpus::test::Non-Transferable License,corpus::test::Non-Transferable License,Non-Transferable License,hybrid,34,6437,92,3,76.53570792172104,0.0,0.4,0.4,0.29411764705882354,0.3333333333333333,0.34948673995165525
+corpus::test::Non-Transferable License,corpus::test::Non-Transferable License,Non-Transferable License,rerank,34,6437,30,1,229.44866702891886,1.0,0.4,0.4,0.29411764705882354,1.0,0.44988737637276544
+corpus::test::Non-Transferable License,corpus::test::Non-Transferable License,Non-Transferable License,bm25,34,6437,50,1,29.47270800359547,1.0,1.0,0.7,0.29411764705882354,1.0,0.7935840677649109
+corpus::test::Non-Transferable License,corpus::test::Non-Transferable License,Non-Transferable License,dense,34,6437,50,4,46.38658289331943,0.0,0.2,0.2,0.17647058823529413,0.25,0.1584091525685025
+corpus::test::Notice Period To Terminate Renewal,corpus::test::Notice Period To Terminate Renewal,Notice Period To Terminate Renewal,hybrid,17,6437,82,1,68.02108301781118,1.0,0.6,0.6,0.5294117647058824,1.0,0.6830838076905165
+corpus::test::Notice Period To Terminate Renewal,corpus::test::Notice Period To Terminate Renewal,Notice Period To Terminate Renewal,rerank,17,6437,30,2,212.72441698238254,0.0,0.6,0.8,0.5294117647058824,0.5,0.6698623505528797
+corpus::test::Notice Period To Terminate Renewal,corpus::test::Notice Period To Terminate Renewal,Notice Period To Terminate Renewal,bm25,17,6437,50,1,30.713665997609496,1.0,0.8,0.5,0.5882352941176471,1.0,0.6325414799409711
+corpus::test::Notice Period To Terminate Renewal,corpus::test::Notice Period To Terminate Renewal,Notice Period To Terminate Renewal,dense,17,6437,50,2,36.81449999567121,0.0,0.4,0.4,0.35294117647058826,0.5,0.3667028183788343
+corpus::test::Parties,corpus::test::Parties,Parties,hybrid,148,6437,98,25,88.99295900482684,0.0,0.0,0.0,0.006756756756756757,0.0,0.0
+corpus::test::Parties,corpus::test::Parties,Parties,rerank,148,6437,30,24,227.67095896415412,0.0,0.0,0.0,0.006756756756756757,0.0,0.0
+corpus::test::Parties,corpus::test::Parties,Parties,bm25,148,6437,50,13,39.74279202520847,0.0,0.0,0.0,0.006756756756756757,0.0,0.0
+corpus::test::Parties,corpus::test::Parties,Parties,dense,148,6437,50,,48.51741692982614,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::Post-Termination Services,corpus::test::Post-Termination Services,Post-Termination Services,hybrid,61,6437,87,3,84.55708413384855,0.0,0.4,0.3,0.11475409836065574,0.3333333333333333,0.27108847097297983
+corpus::test::Post-Termination Services,corpus::test::Post-Termination Services,Post-Termination Services,rerank,61,6437,30,2,263.41066719032824,0.0,0.2,0.2,0.11475409836065574,0.5,0.21222636597291458
+corpus::test::Post-Termination Services,corpus::test::Post-Termination Services,Post-Termination Services,bm25,61,6437,50,2,35.497167031280696,0.0,0.6,0.4,0.13114754098360656,0.5,0.39767223286316733
+corpus::test::Post-Termination Services,corpus::test::Post-Termination Services,Post-Termination Services,dense,61,6437,50,6,48.460917081683874,0.0,0.0,0.1,0.09836065573770492,0.16666666666666666,0.07839826897867533
+corpus::test::Renewal Term,corpus::test::Renewal Term,Renewal Term,hybrid,35,6437,74,1,66.46112399175763,1.0,1.0,1.0,0.5714285714285714,1.0,1.0
+corpus::test::Renewal Term,corpus::test::Renewal Term,Renewal Term,rerank,35,6437,30,1,211.33166598156095,1.0,1.0,0.8,0.5714285714285714,1.0,0.8579809428223729
+corpus::test::Renewal Term,corpus::test::Renewal Term,Renewal Term,bm25,35,6437,50,1,25.209582992829382,1.0,1.0,0.9,0.5428571428571428,1.0,0.9305687780632227
+corpus::test::Renewal Term,corpus::test::Renewal Term,Renewal Term,dense,35,6437,50,1,40.72675004135817,1.0,1.0,0.7,0.45714285714285713,1.0,0.7788065869851872
+corpus::test::Revenue/Profit Sharing,corpus::test::Revenue/Profit Sharing,Revenue/Profit Sharing,hybrid,68,6437,92,1,87.21875003539026,1.0,0.8,0.5,0.14705882352941177,1.0,0.5884674004369673
+corpus::test::Revenue/Profit Sharing,corpus::test::Revenue/Profit Sharing,Revenue/Profit Sharing,rerank,68,6437,30,5,260.45050006359816,0.0,0.2,0.3,0.14705882352941177,0.2,0.22476126319537007
+corpus::test::Revenue/Profit Sharing,corpus::test::Revenue/Profit Sharing,Revenue/Profit Sharing,bm25,68,6437,50,5,38.979000062681735,0.0,0.2,0.3,0.08823529411764706,0.2,0.2329726085570736
+corpus::test::Revenue/Profit Sharing,corpus::test::Revenue/Profit Sharing,Revenue/Profit Sharing,dense,68,6437,50,1,47.60787496343255,1.0,0.8,0.6,0.1323529411764706,1.0,0.6578986223737446
+corpus::test::Rofr/Rofo/Rofn,corpus::test::Rofr/Rofo/Rofn,Rofr/Rofo/Rofn,hybrid,35,6437,94,1,89.73037509713322,1.0,0.8,0.7,0.2857142857142857,1.0,0.7752387368046298
+corpus::test::Rofr/Rofo/Rofn,corpus::test::Rofr/Rofo/Rofn,Rofr/Rofo/Rofn,rerank,35,6437,30,7,312.03320901840925,0.0,0.0,0.2,0.2857142857142857,0.14285714285714285,0.13961814555374907
+corpus::test::Rofr/Rofo/Rofn,corpus::test::Rofr/Rofo/Rofn,Rofr/Rofo/Rofn,bm25,35,6437,50,2,39.66387500986457,0.0,0.6,0.6,0.34285714285714286,0.5,0.5501126236272345
+corpus::test::Rofr/Rofo/Rofn,corpus::test::Rofr/Rofo/Rofn,Rofr/Rofo/Rofn,dense,35,6437,50,1,49.42500009201467,1.0,0.2,0.2,0.17142857142857143,1.0,0.2984900352767555
+corpus::test::Source Code Escrow,corpus::test::Source Code Escrow,Source Code Escrow,hybrid,5,6437,91,1,91.35762508958578,1.0,0.8,0.5,1.0,1.0,0.9374130297304558
+corpus::test::Source Code Escrow,corpus::test::Source Code Escrow,Source Code Escrow,rerank,5,6437,30,1,284.78337510023266,1.0,0.8,0.5,1.0,1.0,0.888111130388384
+corpus::test::Source Code Escrow,corpus::test::Source Code Escrow,Source Code Escrow,bm25,5,6437,50,1,42.524624965153635,1.0,0.8,0.4,1.0,1.0,0.830419897363192
+corpus::test::Source Code Escrow,corpus::test::Source Code Escrow,Source Code Escrow,dense,5,6437,50,1,48.213958041742444,1.0,0.4,0.3,1.0,1.0,0.6739577727076379
+corpus::test::Termination For Convenience,corpus::test::Termination For Convenience,Termination For Convenience,hybrid,36,6437,88,1,82.3176660342142,1.0,0.6,0.5,0.25,1.0,0.6207622843987102
+corpus::test::Termination For Convenience,corpus::test::Termination For Convenience,Termination For Convenience,rerank,36,6437,30,1,247.41362500935793,1.0,0.8,0.6,0.25,1.0,0.689828656353462
+corpus::test::Termination For Convenience,corpus::test::Termination For Convenience,Termination For Convenience,bm25,36,6437,50,1,34.759667003527284,1.0,0.4,0.4,0.19444444444444445,1.0,0.4505655760587972
+corpus::test::Termination For Convenience,corpus::test::Termination For Convenience,Termination For Convenience,dense,36,6437,50,2,46.88254103530198,0.0,0.6,0.5,0.25,0.5,0.4760705018418427
+corpus::test::Third Party Beneficiary,corpus::test::Third Party Beneficiary,Third Party Beneficiary,hybrid,10,6437,90,7,85.30033414717764,0.0,0.0,0.2,0.3,0.14285714285714285,0.14279514403613733
+corpus::test::Third Party Beneficiary,corpus::test::Third Party Beneficiary,Third Party Beneficiary,rerank,10,6437,30,2,241.75900011323392,0.0,0.2,0.2,0.3,0.5,0.2051166673279436
+corpus::test::Third Party Beneficiary,corpus::test::Third Party Beneficiary,Third Party Beneficiary,bm25,10,6437,50,33,37.53270907327533,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::Third Party Beneficiary,corpus::test::Third Party Beneficiary,Third Party Beneficiary,dense,10,6437,50,11,47.16320801526308,0.0,0.0,0.0,0.4,0.0,0.0
+corpus::test::Uncapped Liability,corpus::test::Uncapped Liability,Uncapped Liability,hybrid,16,6437,89,2,84.56095890142024,0.0,0.6,0.6,0.5625,0.5,0.5648901044069581
+corpus::test::Uncapped Liability,corpus::test::Uncapped Liability,Uncapped Liability,rerank,16,6437,30,3,246.35870894417167,0.0,0.2,0.5,0.5625,0.3333333333333333,0.39168308588041617
+corpus::test::Uncapped Liability,corpus::test::Uncapped Liability,Uncapped Liability,bm25,16,6437,50,2,33.68504194077104,0.0,0.4,0.4,0.625,0.5,0.40067051810063004
+corpus::test::Uncapped Liability,corpus::test::Uncapped Liability,Uncapped Liability,dense,16,6437,50,5,50.19495799206197,0.0,0.2,0.3,0.5,0.2,0.23690530871965634
+corpus::test::Unlimited/All-You-Can-Eat-License,corpus::test::Unlimited/All-You-Can-Eat-License,Unlimited/All-You-Can-Eat-License,hybrid,4,6437,98,,81.92516712006181,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::Unlimited/All-You-Can-Eat-License,corpus::test::Unlimited/All-You-Can-Eat-License,Unlimited/All-You-Can-Eat-License,rerank,4,6437,30,,255.45600010082126,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::Unlimited/All-You-Can-Eat-License,corpus::test::Unlimited/All-You-Can-Eat-License,Unlimited/All-You-Can-Eat-License,bm25,4,6437,50,,34.30212498642504,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::Unlimited/All-You-Can-Eat-License,corpus::test::Unlimited/All-You-Can-Eat-License,Unlimited/All-You-Can-Eat-License,dense,4,6437,50,,46.96704202797264,0.0,0.0,0.0,0.0,0.0,0.0
+corpus::test::Volume Restriction,corpus::test::Volume Restriction,Volume Restriction,hybrid,27,6437,98,5,84.23266699537635,0.0,0.2,0.1,0.07407407407407407,0.2,0.08514311764162098
+corpus::test::Volume Restriction,corpus::test::Volume Restriction,Volume Restriction,rerank,27,6437,30,16,246.87333300244063,0.0,0.0,0.0,0.07407407407407407,0.0,0.0
+corpus::test::Volume Restriction,corpus::test::Volume Restriction,Volume Restriction,bm25,27,6437,50,7,38.438750081695616,0.0,0.0,0.1,0.037037037037037035,0.14285714285714285,0.07336392209936005
+corpus::test::Volume Restriction,corpus::test::Volume Restriction,Volume Restriction,dense,27,6437,50,2,45.13087496161461,0.0,0.2,0.1,0.037037037037037035,0.5,0.13886244387355454
+corpus::test::Warranty Duration,corpus::test::Warranty Duration,Warranty Duration,hybrid,16,6437,90,2,84.19541700277478,0.0,0.2,0.2,0.25,0.5,0.20248323207250624
+corpus::test::Warranty Duration,corpus::test::Warranty Duration,Warranty Duration,rerank,16,6437,30,3,240.75433297548443,0.0,0.4,0.3,0.25,0.3333333333333333,0.2685529228900211
+corpus::test::Warranty Duration,corpus::test::Warranty Duration,Warranty Duration,bm25,16,6437,50,18,37.006541970185935,0.0,0.0,0.0,0.125,0.0,0.0
+corpus::test::Warranty Duration,corpus::test::Warranty Duration,Warranty Duration,dense,16,6437,50,4,46.57116695307195,0.0,0.4,0.2,0.25,0.25,0.17993148201117176
+corpus::test::Affiliate License-Licensee,corpus::test::Affiliate License-Licensee,Affiliate License-Licensee,random,22,6437,6437,,0.0,0.0034177411837812647,0.0034177411837812647,0.0034177411837812647,0.004660556159701725,0.009932133412485559,0.0034177411837812643
+corpus::test::Affiliate License-Licensor,corpus::test::Affiliate License-Licensor,Affiliate License-Licensor,random,17,6437,6437,,0.0,0.002640981823830977,0.002640981823830977,0.002640981823830977,0.004660556159701725,0.007689162208710835,0.002640981823830977
+corpus::test::Agreement Date,corpus::test::Agreement Date,Agreement Date,random,93,6437,6437,,0.0,0.014447724095075345,0.014447724095075345,0.014447724095075345,0.004660556159701725,0.04090065791383287,0.014447724095075344
+corpus::test::Anti-Assignment,corpus::test::Anti-Assignment,Anti-Assignment,random,98,6437,6437,,0.0,0.015224483455025632,0.015224483455025632,0.015224483455025632,0.004660556159701725,0.04302113592498924,0.015224483455025632
+corpus::test::Audit Rights,corpus::test::Audit Rights,Audit Rights,random,70,6437,6437,,0.0,0.010874631039304023,0.010874631039304023,0.010874631039304023,0.004660556159701725,0.031045760319271774,0.010874631039304023
+corpus::test::Cap On Liability,corpus::test::Cap On Liability,Cap On Liability,random,89,6437,6437,,0.0,0.013826316607115115,0.013826316607115115,0.013826316607115115,0.004660556159701725,0.03919868272259194,0.013826316607115113
+corpus::test::Change Of Control,corpus::test::Change Of Control,Change Of Control,random,46,6437,6437,,0.0,0.007146186111542644,0.007146186111542644,0.007146186111542644,0.004660556159701725,0.020582859702171948,0.007146186111542644
+corpus::test::Competitive Restriction Exception,corpus::test::Competitive Restriction Exception,Competitive Restriction Exception,random,22,6437,6437,,0.0,0.0034177411837812647,0.0034177411837812647,0.0034177411837812647,0.004660556159701725,0.009932133412485559,0.0034177411837812643
+corpus::test::Covenant Not To Sue,corpus::test::Covenant Not To Sue,Covenant Not To Sue,random,42,6437,6437,,0.0,0.006524778623582414,0.006524778623582414,0.006524778623582414,0.004660556159701725,0.0188209062663264,0.006524778623582413
+corpus::test::Document Name,corpus::test::Document Name,Document Name,random,102,6437,6437,,0.0,0.015845890942985864,0.015845890942985864,0.015845890942985864,0.004660556159701725,0.04471195021747552,0.01584589094298586
+corpus::test::Effective Date,corpus::test::Effective Date,Effective Date,random,87,6437,6437,,0.0,0.013515612863135,0.013515612863135,0.013515612863135,0.004660556159701725,0.038345823883017154,0.013515612863134999
+corpus::test::Exclusivity,corpus::test::Exclusivity,Exclusivity,random,66,6437,6437,,0.0,0.010253223551343794,0.010253223551343794,0.010253223551343794,0.004660556159701725,0.02931479304663052,0.010253223551343792
+corpus::test::Expiration Date,corpus::test::Expiration Date,Expiration Date,random,81,6437,6437,,0.0,0.012583501631194656,0.012583501631194656,0.012583501631194656,0.004660556159701725,0.0357797317866453,0.012583501631194654
+corpus::test::Governing Law,corpus::test::Governing Law,Governing Law,random,90,6437,6437,,0.0,0.013981668479105173,0.013981668479105173,0.013981668479105173,0.004660556159701725,0.039624643854312094,0.013981668479105173
+corpus::test::Insurance,corpus::test::Insurance,Insurance,random,67,6437,6437,,0.0,0.01040857542333385,0.01040857542333385,0.01040857542333385,0.004660556159701725,0.029748013288387557,0.01040857542333385
+corpus::test::Ip Ownership Assignment,corpus::test::Ip Ownership Assignment,Ip Ownership Assignment,random,49,6437,6437,,0.0,0.007612241727512816,0.007612241727512816,0.007612241727512816,0.004660556159701725,0.02190089987361325,0.007612241727512816
+corpus::test::Irrevocable Or Perpetual License,corpus::test::Irrevocable Or Perpetual License,Irrevocable Or Perpetual License,random,22,6437,6437,,0.0,0.0034177411837812647,0.0034177411837812647,0.0034177411837812647,0.004660556159701725,0.009932133412485559,0.0034177411837812643
+corpus::test::Joint Ip Ownership,corpus::test::Joint Ip Ownership,Joint Ip Ownership,random,10,6437,6437,,0.0,0.0015535187199005747,0.0015535187199005747,0.0015535187199005747,0.004660556159701725,0.004534887388684079,0.0015535187199005745
+corpus::test::License Grant,corpus::test::License Grant,License Grant,random,115,6437,6437,,0.0,0.017865465278856612,0.017865465278856612,0.017865465278856612,0.004660556159701725,0.05017316921040813,0.017865465278856612
+corpus::test::Liquidated Damages,corpus::test::Liquidated Damages,Liquidated Damages,random,21,6437,6437,,0.0,0.003262389311791207,0.003262389311791207,0.003262389311791207,0.004660556159701725,0.00948420881458522,0.0032623893117912067
+corpus::test::Minimum Commitment,corpus::test::Minimum Commitment,Minimum Commitment,random,77,6437,6437,,0.0,0.011962094143234426,0.011962094143234426,0.011962094143234426,0.004660556159701725,0.034062715137342776,0.011962094143234426
+corpus::test::Most Favored Nation,corpus::test::Most Favored Nation,Most Favored Nation,random,3,6437,6437,,0.0,0.00046605561597017243,0.00046605561597017243,0.00046605561597017243,0.004660556159701725,0.0013640383695740714,0.0009937217979432487
+corpus::test::No-Solicit Of Customers,corpus::test::No-Solicit Of Customers,No-Solicit Of Customers,random,14,6437,6437,,0.0,0.0021749262078608047,0.0021749262078608047,0.0021749262078608047,0.004660556159701725,0.006339352068856748,0.0021749262078608047
+corpus::test::No-Solicit Of Employees,corpus::test::No-Solicit Of Employees,No-Solicit Of Employees,random,14,6437,6437,,0.0,0.0021749262078608047,0.0021749262078608047,0.0021749262078608047,0.004660556159701725,0.006339352068856748,0.0021749262078608047
+corpus::test::Non-Compete,corpus::test::Non-Compete,Non-Compete,random,49,6437,6437,,0.0,0.007612241727512816,0.007612241727512816,0.007612241727512816,0.004660556159701725,0.02190089987361325,0.007612241727512816
+corpus::test::Non-Disparagement,corpus::test::Non-Disparagement,Non-Disparagement,random,11,6437,6437,,0.0,0.0017088705918906323,0.0017088705918906323,0.0017088705918906323,0.004660556159701725,0.00498651007013421,0.0017088705918906321
+corpus::test::Non-Transferable License,corpus::test::Non-Transferable License,Non-Transferable License,random,34,6437,6437,,0.0,0.005281963647661954,0.005281963647661954,0.005281963647661954,0.004660556159701725,0.015281262687941518,0.005281963647661954
+corpus::test::Notice Period To Terminate Renewal,corpus::test::Notice Period To Terminate Renewal,Notice Period To Terminate Renewal,random,17,6437,6437,,0.0,0.002640981823830977,0.002640981823830977,0.002640981823830977,0.004660556159701725,0.007689162208710835,0.002640981823830977
+corpus::test::Parties,corpus::test::Parties,Parties,random,148,6437,6437,,0.0,0.022992077054528506,0.022992077054528506,0.022992077054528506,0.004660556159701725,0.06380714350833781,0.022992077054528506
+corpus::test::Post-Termination Services,corpus::test::Post-Termination Services,Post-Termination Services,random,61,6437,6437,,0.0,0.009476464191393506,0.009476464191393506,0.009476464191393506,0.004660556159701725,0.027143892946017437,0.009476464191393506
+corpus::test::Renewal Term,corpus::test::Renewal Term,Renewal Term,random,35,6437,6437,,0.0,0.005437315519652011,0.005437315519652011,0.005437315519652011,0.004660556159701725,0.015724869895920347,0.005437315519652011
+corpus::test::Revenue/Profit Sharing,corpus::test::Revenue/Profit Sharing,Revenue/Profit Sharing,random,68,6437,6437,,0.0,0.010563927295323908,0.010563927295323908,0.010563927295323908,0.004660556159701725,0.03018091436433507,0.010563927295323908
+corpus::test::Rofr/Rofo/Rofn,corpus::test::Rofr/Rofo/Rofn,Rofr/Rofo/Rofn,random,35,6437,6437,,0.0,0.005437315519652011,0.005437315519652011,0.005437315519652011,0.004660556159701725,0.015724869895920347,0.005437315519652011
+corpus::test::Source Code Escrow,corpus::test::Source Code Escrow,Source Code Escrow,random,5,6437,6437,,0.0,0.0007767593599502874,0.0007767593599502874,0.0007767593599502874,0.004660556159701725,0.0022716933722493142,0.001196981915316839
+corpus::test::Termination For Convenience,corpus::test::Termination For Convenience,Termination For Convenience,random,36,6437,6437,,0.0,0.005592667391642069,0.005592667391642069,0.005592667391642069,0.004660556159701725,0.016168147358796226,0.0055926673916420686
+corpus::test::Third Party Beneficiary,corpus::test::Third Party Beneficiary,Third Party Beneficiary,random,10,6437,6437,,0.0,0.0015535187199005747,0.0015535187199005747,0.0015535187199005747,0.004660556159701725,0.004534887388684079,0.0015535187199005745
+corpus::test::Uncapped Liability,corpus::test::Uncapped Liability,Uncapped Liability,random,16,6437,6437,,0.0,0.0024856299518409195,0.0024856299518409195,0.0024856299518409195,0.004660556159701725,0.007239561797296112,0.0024856299518409195
+corpus::test::Unlimited/All-You-Can-Eat-License,corpus::test::Unlimited/All-You-Can-Eat-License,Unlimited/All-You-Can-Eat-License,random,4,6437,6437,,0.0,0.0006214074879602299,0.0006214074879602299,0.0006214074879602299,0.004660556159701725,0.0018180360307939653,0.0011021997337548601
+corpus::test::Volume Restriction,corpus::test::Volume Restriction,Volume Restriction,random,27,6437,6437,,0.0,0.004194500543731552,0.004194500543731552,0.004194500543731552,0.004660556159701725,0.012166751097855626,0.004194500543731551
+corpus::test::Warranty Duration,corpus::test::Warranty Duration,Warranty Duration,random,16,6437,6437,,0.0,0.0024856299518409195,0.0024856299518409195,0.0024856299518409195,0.004660556159701725,0.007239561797296112,0.0024856299518409195

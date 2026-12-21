@@ -1,0 +1,27 @@
+# Experiment: self-reflection. One factor changed from G04: a bounded, verifier-triggered revision.
+# When the code-based checks find a problem (a quote not found, an elided quote, a missing
+# citation, unparseable JSON), the model gets its answer back with the problems listed and the
+# SAME evidence, at most twice. Then the enforce policy applies as in G04.
+id = "G05"
+title = "G04 + verifier-triggered self-reflection (at most 2 revisions)"
+split = "dev"
+evidence = ["oracle", "retrieved"]
+retrieved_k = 5
+hypothesis = "Most failed quotes are copying errors (ellipses, small changes), so a revision with the problem stated recovers them: quote accuracy rises and fewer correct answers are lost to enforcement than in G04. Cost: extra calls only for the ~13% of examples with a problem."
+change = "reflection.mode: off -> verifier, max_revisions = 2"
+
+[overrides.generator]
+prompt_version = "v1-baseline"
+output_mode = "prompt"
+verification_policy = "enforce"
+
+[overrides.reflection]
+mode = "verifier"
+max_revisions = 2
+
+[overrides.context]
+order = "given"
+include_headings = true
+include_pages = true
+include_document_title = false
+remove_overlap = false

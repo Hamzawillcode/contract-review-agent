@@ -1,0 +1,23 @@
+# Experiment 2: improved (grounded) prompt. One factor changed from G00: the prompt.
+id = "G01"
+title = "v2 grounded prompt (JSON still requested in the prompt)"
+split = "dev"
+evidence = ["oracle", "retrieved"]
+retrieved_k = 5
+hypothesis = "Explicit evidence-only, quoting and abstention rules raise faithfulness, exact-quote rate and correct abstention on retrieval misses, at the cost of more incorrect abstentions on answerable questions."
+change = "generator.prompt_version: v1-baseline -> v2-grounded"
+
+[overrides.generator]
+prompt_version = "v2-grounded"
+output_mode = "prompt"
+verification_policy = "report"
+
+[overrides.reflection]
+mode = "off"
+
+[overrides.context]
+order = "given"
+include_headings = true
+include_pages = true
+include_document_title = false
+remove_overlap = false

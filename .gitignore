@@ -1,0 +1,34 @@
+# Secrets: never commit (API keys live only in a local .env)
+.env
+.env.*
+!.env.example
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw datasets: re-created by the download script, not stored in git
+data/raw/
+
+# macOS
+.DS_Store
+
+# Generated search indexes: rebuilt with `cra index bm25`
+data/indexes/
+
+# Run logs (ids and counts only, never contract text)
+data/logs/
+
+# PDF build intermediates (HTML, vendored Mermaid)
+docs/build/
+
+# Derived evaluation dataset (rebuilt with `cra eval dataset`; contains CUAD answer text)
+data/eval/
+
+# LLM response cache (Phase 1.3): raw model outputs keyed by request hash; rebuilt by re-running
+data/cache/
+
+# Agent review reports (contain contract text)
+outputs/

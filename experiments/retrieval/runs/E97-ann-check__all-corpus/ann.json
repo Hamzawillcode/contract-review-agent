@@ -1,0 +1,197 @@
+{
+ "queries": 123,
+ "corpus_vectors": 34264,
+ "k_values": [
+  10,
+  50
+ ],
+ "exact": {
+  "median_ms": 75.97429188899696
+ },
+ "hnsw": {
+  "40": {
+   "median_ms": 3.677833010442555,
+   "ann_recall@10": {
+    "mean": 0.9276422764227642,
+    "min": 0.4,
+    "queries_with_loss": 38
+   },
+   "ann_recall@50": {
+    "mean": 0.9226016260162602,
+    "min": 0.58,
+    "queries_with_loss": 86
+   }
+  },
+  "100": {
+   "median_ms": 3.7750829942524433,
+   "ann_recall@10": {
+    "mean": 0.9617886178861789,
+    "min": 0.5,
+    "queries_with_loss": 23
+   },
+   "ann_recall@50": {
+    "mean": 0.9413008130081301,
+    "min": 0.68,
+    "queries_with_loss": 81
+   }
+  },
+  "200": {
+   "median_ms": 4.687375039793551,
+   "ann_recall@10": {
+    "mean": 0.9788617886178862,
+    "min": 0.5,
+    "queries_with_loss": 15
+   },
+   "ann_recall@50": {
+    "mean": 0.9718699186991869,
+    "min": 0.74,
+    "queries_with_loss": 54
+   }
+  }
+ },
+ "filtered": {
+  "dev split (102 contracts)": {
+   "documents": 102,
+   "exact": {
+    "median_ms": 15.559999970719218
+   },
+   "hnsw": {
+    "40": {
+     "median_ms": 15.125207952223718,
+     "ann_recall@10": {
+      "mean": 1.0,
+      "min": 1.0,
+      "queries_with_loss": 0
+     },
+     "ann_recall@50": {
+      "mean": 1.0,
+      "min": 1.0,
+      "queries_with_loss": 0
+     }
+    },
+    "100": {
+     "median_ms": 14.935959014110267,
+     "ann_recall@10": {
+      "mean": 1.0,
+      "min": 1.0,
+      "queries_with_loss": 0
+     },
+     "ann_recall@50": {
+      "mean": 1.0,
+      "min": 1.0,
+      "queries_with_loss": 0
+     }
+    },
+    "200": {
+     "median_ms": 15.204750001430511,
+     "ann_recall@10": {
+      "mean": 1.0,
+      "min": 1.0,
+      "queries_with_loss": 0
+     },
+     "ann_recall@50": {
+      "mean": 1.0,
+      "min": 1.0,
+      "queries_with_loss": 0
+     }
+    }
+   }
+  }
+ },
+ "plans": {
+  "one contract": {
+   "documents": 1,
+   "plan": "exact (scan + sort by distance)",
+   "plan_head": [
+    "Incremental Sort (actual time=0.301..0.363 rows=43 loops=1)",
+    "  Sort Key: n.cosine_distance, c.chunk_id",
+    "  Presorted Key: n.cosine_distance",
+    "  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 75kB  Peak Memory: 75kB",
+    "  Buffers: shared hit=443",
+    "  CTE nearest",
+    "    ->  Limit (actual time=0.084..0.087 rows=43 loops=1)",
+    "          Buffers: shared hit=142",
+    "          ->  Sort (actual time=0.084..0.085 rows=43 loops=1)",
+    "                Sort Key: ((chunks.embedding <=> '[768 numbers]'::vector))",
+    "                Sort Method: quicksort  Memory: 30kB",
+    "                Buffers: shared hit=142",
+    "                ->  Bitmap Heap Scan on chunks (actual time=0.012..0.079 rows=43 loops=1)",
+    "                      Recheck Cond: (document_id = ANY ('{cuad-2themartcominc-19990826-10-12g-ex-10-10-6700288-ex-10-10-co-branding-agreement-a-bef628b0}'::text[]))"
+   ]
+  },
+  "dev split (102 contracts)": {
+   "documents": 102,
+   "plan": "HNSW index scan (approximate)",
+   "plan_head": [
+    "Incremental Sort (actual time=4.530..5.802 rows=50 loops=1)",
+    "  Sort Key: n.cosine_distance, c.chunk_id",
+    "  Presorted Key: n.cosine_distance",
+    "  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 75kB  Peak Memory: 75kB",
+    "  Buffers: shared hit=4684 read=1296",
+    "  CTE nearest",
+    "    ->  Limit (actual time=1.559..5.375 rows=50 loops=1)",
+    "          Buffers: shared hit=4334 read=1296",
+    "          ->  Index Scan using chunks_embedding_hnsw_idx on chunks (actual time=1.558..5.372 rows=50 loops=1)",
+    "                Order By: (embedding <=> '[768 numbers]'::vector)",
+    "                Filter: ((embedding IS NOT NULL) AND (document_id = ANY ('{cuad-2themartcominc-19990826-10-12g-ex-10-10-6700288-ex-10-10-co-branding-agreement-a-bef628b0,cuad-abilityinc-06-15-2020-ex-4-25-services-agreement,cuad-adurobiotech-inc-06-02-2020-ex-10-7-consulting-agreement-1,cuad-alliancebancorpincofpennsylvania-10-18-2006-ex-1-2-agency-agreement,cuad-ashworthinc-01-29-1999-ex-10-d-promotion-agreement-and-nantz-communications-inc,cuad-aspirityholdingsllc-05-07-2012-ex-10-6-outsourcing-agreement,cuad-atmosenergycorp-11-22-2002-ex-10-17-transportation-service-agreement,cuad-aurasystemsinc-06-16-2010-ex-10-25-strategic-alliance-agreement,cuad-aimmunetherapeuticsinc-20200205-8-k-ex-10-3-11967170-ex-10-3-development-agreeme-140a012e,cuad-apollo-endosurgery-manufacturing-and-supply-agreement,cuad-artaratherapeuticsinc-20200110-8-k-ex-10-5-11943350-ex-10-5-license-agreement,cuad-audibleinc-20001113-10-q-ex-10-32-2599586-ex-10-32-co-branding-agreement-marketi-d39b31ca,cuad-azulsa-20170303-f-1a-ex-10-3-9943903-ex-10-3-maintenance-agreement1,cuad-berkeleylights-inc-06-26-2020-ex-10-12-collaboration-agreement,cuad-bicycletherapeuticsplc-03-10-2020-ex-10-11-service-agreement,cuad-bioceptinc-08-19-2013-ex-10-collaboration-agreement,cuad-blackstonegsolong-shortcreditincomefund-05-11-2020-ex-99-k-1-service-agreement,cuad-ccaindustriesinc-04-14-2014-ex-10-1-outsourcing-agreement,cuad-changepointcorp-03-08-2000-ex-10-6-license-and-hosting-agreement,cuad-chinarecyclingenergycorp-11-14-2013-ex-10-6-cooperation-agreement,cuad-cooltechnologies-inc-10-25-2017-ex-10-71-strategic-alliance-agreement,cuad-curogroupholdingscorp-05-04-2020-ex-10-3-servicing-agreement,cuad-ccrealestateincomefundadv-20181205-pos-8c-ex-99-h-3-11447739-ex-99-h-3-marketing-9accf88f,cuad-cerenceinc-20191002-8-k-ex-10-4-11827494-ex-10-4-intellectual-property-agreement,cuad-cerus-corporation-first-amend-to-supply-and-manufacturing-agreement,cuad-cnspharmaceuticalsinc-20200326-8-k-ex-10-1-12079626-ex-10-1-development-agreemen-75d9b827,cuad-conformisinc-20191101-10-q-ex-10-6-11861402-ex-10-6-development-agreement,cuad-drkoopcominc-04-21-1999-ex-10-28-sponsorship-agreement,cuad-elfbeauty-inc-07-02-2020-ex-10-1-cooperation-agreement,cuad-enterpriseproductspartnerslp-07-08-1998-ex-10-3-transportation-contract,cuad-ecosciencesolutionsinc-20171117-8-k-ex-10-1-10956472-ex-10-1-endorsement-agreeme-aa935e87,cuad-ehaveinc-20190515-20-f-ex-4-44-11678816-ex-4-44-license-agreement-reseller-agree-c9627bec,cuad-embarkcominc-19991008-s-1a-ex-10-10-6487661-ex-10-10-co-branding-agreement,cuad-emeraldhealthbioceuticalsinc-20200218-1-a-ex1a-6-mat-ctrct-11987205-ex1a-6-mat-c-ce2f68e6,cuad-ftenetworks-inc-02-18-2016-ex-99-4-strategic-alliance-agreement,cuad-ferroglobeplc-20150624-f-4a-ex-10-20-9154746-ex-10-20-outsourcing-agreement,cuad-gwg-holdings-inc-orderly-marketing-agreement,cuad-garrettmotioninc-20181001-8-k-ex-2-4-11364532-ex-2-4-intellectual-property-agree-1ecce1a2,cuad-glumobileinc-20070319-s-1a-ex-10-09-436630-ex-10-09-content-license-agreement2,cuad-healthgatedatacorp-11-24-1999-ex-10-1-hosting-and-management-agreement-1,cuad-healthgatedatacorp-11-24-1999-ex-10-1-hosting-and-management-agreement-escrow-ag-f2c20eba,cuad-hubeiminkangpharmaceuticalltd-09-19-2006-ex-10-1-outsourcing-agreement,cuad-hyperionsoftwarecorp-09-28-1994-ex-10-47-exclusive-distributor-agreement,cuad-healthcareintegratedtechnologiesinc-20190812-8-k-ex-10-1-11776966-ex-10-1-resell-f911f596,cuad-inktomicorp-06-08-1998-ex-10-14-software-hosting-agreement,cuad-intelligenthighwaysolutions-inc-01-18-2018-ex-10-1-strategic-alliance-agreement,cuad-imperialgardenresortinc-20161028-drs-on-f-1-ex-10-13-9963189-ex-10-13-outsourcin-d8a76f1c,cuad-inmodeltd-20190729-f-1a-ex-10-9-11743243-ex-10-9-manufacturing-agreement,cuad-jingweiinternationalltd-10-04-2007-ex-10-7-intellectual-property-agreement,cuad-kalloinc-11-03-2011-ex-10-1-strategic-alliance-agreement,cuad-kubient-inc-07-02-2020-ex-10-14-master-services-agreement-part1,cuad-kubient-inc-07-02-2020-ex-10-14-master-services-agreement-part2,cuad-legacyeducationallianceinc-20200330-10-k-ex-10-18-12090678-ex-10-18-development-b9f432ea,cuad-lejuholdingsltd-20140121-drs-on-f-1-ex-10-26-8473102-ex-10-26-content-license-ag-06824271,cuad-lejuholdingsltd-20140121-drs-on-f-1-ex-10-26-8473102-ex-10-26-content-license-ag-3b5ec6d8,cuad-manufacturersservicesltd-06-05-2000-ex-10-14-outsourcing-agreement,cuad-meetgroup-inc-06-29-2017-ex-10-1-cooperation-agreement,cuad-mercatainc-03-09-2000-ex-10-21-sponsorship-agreement,cuad-moelis-co-03-24-2014-ex-10-19-strategic-alliance-agreement,cuad-mplxlp-06-17-2015-ex-10-1-transportation-services-agreement,cuad-mrsfieldsoriginalcookiesinc-01-29-1998-ex-10-franchise-agreement,cuad-midwestenergyemissionscorp-20080604-8-k-ex-10-2-3093976-ex-10-2-content-license-e329a213,cuad-nelnetinc-04-08-2020-ex-1-joint-filing-agreement,cuad-netgear-inc-04-21-2003-ex-10-16-amendment-2-to-the-distribution-agreement,cuad-netzeeinc-11-14-2002-ex-10-3-maintenance-agreement,cuad-neoformainc-19991202-s-1a-ex-10-26-5224521-ex-10-26-co-branding-agreement,cuad-neurobopharmaceuticalsinc-20190903-s-4-ex-10-36-11802165-ex-10-36-manufacturing-ac9fb90d,cuad-ofgbancorp-03-28-2007-ex-10-23-outsourcing-agreement,cuad-on4communicationsinc-07-02-2009-ex-10-1-promotion-agreement,cuad-pfsfunds-06-26-2020-ex-99-h-oth-mat-cont-services-agreement,cuad-papajohnsinternationalinc-20190617-8-k-ex-10-1-11707365-ex-10-1-endorsement-agre-d6d30a57,cuad-pfhospitalitygroupinc-20150923-10-12g-ex-10-1-9266710-ex-10-1-franchise-agreemen-9d922402,cuad-qbiomedinc-04-08-2020-ex-99-1-joint-filing-agreement,cuad-rockymountainchocolatefactory-inc-12-23-2019-ex-10-2-strategic-alliance-agreemen-f8774397,cuad-rangeresourceslouisianainc-20150417-8-k-ex-10-5-9045501-ex-10-5-transportation-a-aad1ed35,cuad-reedsinc-20191113-10-q-ex-10-4-11888303-ex-10-4-development-agreement,cuad-securianfundstrust-05-01-2012-ex-99-28-h-9-net-investment-income-maintenance-agr-90b9ad99,cuad-senmiaotechnologyltd-02-19-2019-ex-10-5-collaboration-agreement,cuad-separateaccountiiofagl-05-02-2011-ex-99-j-4-unconditional-capital-maintenance-ag-11681c0c,cuad-smithelectricvehiclescorp-04-04-2012-ex-10-26-fleet-maintenance-agreement,cuad-sphere3dcorp-06-24-2020-ex-10-12-consulting-agreement,cuad-spienergyco-ltd-03-09-2011-ex-99-5-operations-and-maintenance-agreement,cuad-stampscominc-06-24-1999-ex-10-18-sponsorship-agreement,cuad-startecglobalcommunicationscorp-11-16-1998-ex-10-30-construction-and-maintenance-0bfb94cf,cuad-scansourceinc-20190822-10-k-ex-10-38-11793958-ex-10-38-distributor-agreement2,cuad-simplicityesportsgamingcompany-20181130-8-k-ex-10-1-11444071-ex-10-1-franchise-a-e12bee6c,cuad-smartrxsystemsinc-20180914-1-a-ex1a-6-mat-ctrct-11351705-ex1a-6-mat-ctrct-distri-d0cbb0b7,cuad-soupmaninc-20150814-8-k-ex-10-1-9230148-ex-10-1-franchise-agreement3,cuad-tallgrassenergy-lp-02-20-2020-ex-99-26-joint-filing-agreement,cuad-transmontaignepartnersllc-03-13-2020-ex-10-9-services-agreement,cuad-truenorthenergycorp-02-08-2007-ex-10-1-development-agreement,cuad-upjohninc-20200121-10-12g-ex-2-6-11948692-ex-2-6-manufacturing-agreement-supply-25b3d080,cuad-usioinc-20040428-sb-2-ex-10-11-1723988-ex-10-11-affiliate-agreement-2,cuad-variableseparateaccount-04-30-2014-ex-13-c-unconditional-capital-maintenance-agr-b7fcdbf6,cuad-vaxcyte-inc-05-22-2020-ex-10-19-supply-agreement,cuad-vertexenergyinc-08-14-2014-ex-10-24-operation-and-maintenance-agreement,cuad-visiumtechnologies-inc-10-20-2004-ex-10-20-distributor-agreement,cuad-virtuososurgicalinc-20191227-1-a-ex1a-6-mat-ctrct-11933379-ex1a-6-mat-ctrct-lice-21750cea,cuad-wellsfargomortgagebackedsecurities2006-6trust-05-11-2006-ex-10-3-yield-maintenan-6e109f23,cuad-worldwidestrategiesinc-11-02-2005-ex-10-reseller-agreement,cuad-wppplc-04-30-2020-ex-4-28-service-agreement,cuad-webmdhealthcorp-20050908-s-1a-ex-10-7-1027007-ex-10-7-content-license-agreement}'::text[])))",
+    "                Rows Removed by Filter: 329",
+    "                Buffers: shared hit=4334 read=1296",
+    "  ->  Nested Loop (actual time=1.573..5.765 rows=50 loops=1)"
+   ]
+  },
+  "whole corpus": {
+   "documents": "all",
+   "plan": "HNSW index scan (approximate)",
+   "plan_head": [
+    "Incremental Sort (actual time=1.522..1.715 rows=50 loops=1)",
+    "  Sort Key: n.cosine_distance, c.chunk_id",
+    "  Presorted Key: n.cosine_distance",
+    "  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 73kB  Peak Memory: 73kB",
+    "  Buffers: shared hit=2370 read=63",
+    "  CTE nearest",
+    "    ->  Limit (actual time=1.089..1.275 rows=50 loops=1)",
+    "          Buffers: shared hit=2039 read=44",
+    "          ->  Index Scan using chunks_embedding_hnsw_idx on chunks (actual time=1.088..1.273 rows=50 loops=1)",
+    "                Order By: (embedding <=> '[768 numbers]'::vector)",
+    "                Filter: (embedding IS NOT NULL)",
+    "                Buffers: shared hit=2039 read=44",
+    "  ->  Nested Loop (actual time=1.105..1.694 rows=50 loops=1)",
+    "        Buffers: shared hit=2370 read=63"
+   ]
+  }
+ },
+ "environment": {
+  "git_commit": null,
+  "git_note": "repository has no commits yet; use code_sha256 to identify the code",
+  "git_changed_paths": 17,
+  "code_sha256": "9e0451cb4776f39c9afbb9b1532fb7b488775e1c0b436c40564c7391b57d2a75",
+  "python": "3.13.18",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu": "Apple M4",
+  "cpu_count": 10,
+  "memory_gb": 17.2,
+  "embedding_device": "mps",
+  "reranker_device": null,
+  "packages": {
+   "bm25s": "0.3.17",
+   "PyStemmer": "3.2.1",
+   "sentence-transformers": "6.3.0",
+   "transformers": "5.27.1",
+   "torch": "2.15.0",
+   "numpy": "2.5.5",
+   "psycopg": "3.3.10",
+   "pgvector": "0.5.1",
+   "scipy": "1.18.1"
+  },
+  "postgres": "17.8 (Debian 17.8-1.pgdg12+1)",
+  "pgvector": "0.8.1"
+ },
+ "created_utc": "2026-12-17T13:07:28+00:00",
+ "dense_settings": {
+  "hnsw_m": 16,
+  "hnsw_ef_construction": 64,
+  "iterative_scan": "relaxed_order",
+  "configured_ef_search": 100
+ }
+}

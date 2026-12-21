@@ -1,0 +1,24 @@
+# E13 - Pipeline check for E11's winner: BM25 with no stopword removal, all four configurations.
+# Starting point: E01. Only bm25.stopwords changes ("en" -> ""). BM25 alone improved in E11;
+# this run checks whether hybrid (C) and hybrid + cross-encoder (D) improve too, or at least
+# do not get worse, before the change is kept.
+
+[experiment]
+id = "E13"
+name = "bm25-no-stopwords-pipeline"
+question = "Does BM25 without stopword removal also help the hybrid and reranked pipeline?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["bm25", "dense", "hybrid", "rerank"]
+warmup = 10
+
+[overrides.bm25]
+stopwords = ""
+
+# Pinned after Phase 1.2 changed the default in config/retrieval.toml from 30 to 20 (E40).
+# This run used 30 (recorded in its run.json); the pin keeps a rerun identical.
+[overrides.rerank]
+candidates = 30

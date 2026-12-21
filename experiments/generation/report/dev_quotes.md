@@ -1,0 +1,9 @@
+| Config | Evidence | Citations | exact | whitespace | typography | wrong_chunk | elided | altered | fabricated | invalid_evidence_id |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| G00 | oracle | 201 | 138 | 34 | 0 | 0 | 24 | 2 | 3 | 0 |
+| G00 | retrieved | 181 | 138 | 21 | 0 | 0 | 18 | 1 | 3 | 0 |
+| G01 | oracle | 60 | 58 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| G04 | oracle | 172 | 172 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| G04 | retrieved | 159 | 159 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| G05 | oracle | 205 | 205 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| G05 | retrieved | 186 | 186 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

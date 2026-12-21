@@ -1,0 +1,18 @@
+# E90 - FINAL TEST: the unchanged Phase 1.1 retriever (same as E00) on the held-out test split
+# (CUAD's official 102 test contracts). Run once, after all tuning on dev was finished.
+
+[experiment]
+id = "E90"
+name = "baseline"
+question = "Final held-out result for the Phase 1.1 configuration."
+
+[eval]
+split = "test"
+setting = "contract"
+formulation = "cuad_question"
+systems = ["bm25", "dense", "hybrid", "rerank"]
+warmup = 10
+
+# The Phase 1.1 value; Phase 1.2 changed the default to 20 (E40).
+[overrides.rerank]
+candidates = 30

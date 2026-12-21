@@ -1,0 +1,19 @@
+# E21 - Exact vs approximate vector search in the CONTRACT setting.
+# Expectation from Phase 1.1's EXPLAIN: with a one-contract filter PostgreSQL already sorts
+# that contract's vectors exactly (B-tree on document_id, no HNSW). Forcing exact search
+# should therefore change nothing. This run checks that claim on all dev queries.
+
+[experiment]
+id = "E21"
+name = "dense-exact"
+question = "Are per-contract dense results identical with exact search (no HNSW)?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["dense"]
+warmup = 10
+
+[overrides.dense]
+exact_search = true

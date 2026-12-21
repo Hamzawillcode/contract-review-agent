@@ -1,0 +1,68 @@
+{
+ "run": "E2E-v2",
+ "split": "test",
+ "seed": 20261218,
+ "skip": 0,
+ "explicit_documents": false,
+ "contracts": [
+  "cuad-spokholdings-inc-06-19-2020-ex-10-1-cooperation-agreement",
+  "cuad-profoundmedicalcorp-08-29-2019-ex-4-5-supply-agreement",
+  "cuad-centrackinternationalinc-10-29-1999-ex-10-3-web-site-hosting-agreement",
+  "cuad-novointegratedsciences-inc-12-23-2019-ex-10-1-joint-venture-agreement",
+  "cuad-precigen-inc-01-22-2020-ex-99-1-joint-filing-agreement"
+ ],
+ "modes": [
+  "rag",
+  "long_context"
+ ],
+ "agent_settings": {
+  "root": "/Users/hamzarouf/Desktop/contract-review-agent",
+  "mode": "rag",
+  "retrieval_method": "rerank",
+  "top_k": "5",
+  "candidates": "20",
+  "max_concurrency": "4",
+  "clause_types_path": "/Users/hamzarouf/Desktop/contract-review-agent/config/clause_types.json",
+  "playbook_path": "/Users/hamzarouf/Desktop/contract-review-agent/config/playbook.toml",
+  "reports_dir": "/Users/hamzarouf/Desktop/contract-review-agent/outputs/agent",
+  "long_context": "{'max_context_tokens': 250000, 'max_output_tokens': 32768, 'max_revisions': 1}",
+  "pricing": "{'input': 0.3, 'output': 2.5}",
+  "presence_check": "True"
+ },
+ "generation_settings": {
+  "llm": {
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "temperature": 0.2,
+   "max_output_tokens": 2048,
+   "thinking_budget": 0,
+   "thinking_level": "",
+   "seed": 1234,
+   "timeout_seconds": 120,
+   "max_retries": 6,
+   "max_concurrency": 4,
+   "requests_per_minute": 0,
+   "cache_dir": "data/cache/llm"
+  },
+  "context": {
+   "order": "given",
+   "include_headings": true,
+   "include_pages": true,
+   "include_document_title": false,
+   "remove_overlap": false,
+   "max_context_tokens": 12000
+  },
+  "generator": {
+   "prompt_version": "v1-baseline",
+   "output_mode": "prompt",
+   "verification_policy": "enforce"
+  },
+  "reflection": {
+   "mode": "verifier",
+   "max_revisions": 2
+  }
+ },
+ "generation_fingerprint": "b39af21ec941fd4f",
+ "playbook": "Default commercial playbook v1",
+ "started_at": "2026-12-18T14:35:09"
+}

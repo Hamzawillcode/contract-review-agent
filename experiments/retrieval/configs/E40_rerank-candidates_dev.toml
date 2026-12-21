@@ -1,0 +1,20 @@
+# E40 - How many fused candidates the cross-encoder re-scores (rerank.candidates).
+# Starting point: E01 (30). Cost grows linearly with the number of (query, chunk) pairs, so
+# this is the main latency/quality dial of configuration D. A pool of 5 can only reorder the
+# hybrid top 5 (Recall@5 then equals the hybrid's); larger pools can pull relevant chunks up
+# from lower ranks - or push irrelevant ones in.
+
+[experiment]
+id = "E40"
+name = "rerank-candidates"
+question = "How does the cross-encoder candidate pool size trade ranking quality against latency?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["hybrid", "rerank"]
+warmup = 10
+
+[sweep]
+"rerank.candidates" = [5, 10, 20, 50]

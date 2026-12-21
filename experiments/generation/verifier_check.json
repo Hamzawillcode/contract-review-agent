@@ -1,0 +1,83 @@
+{
+ "split": "dev",
+ "spans": 193,
+ "variants": {
+  "original": {
+   "n": 193,
+   "as_expected": 193,
+   "statuses": {
+    "exact": 193
+   }
+  },
+  "wrapped_in_quotes": {
+   "n": 193,
+   "as_expected": 193,
+   "statuses": {
+    "typography": 193
+   }
+  },
+  "word_deleted": {
+   "n": 185,
+   "as_expected": 185,
+   "statuses": {
+    "altered": 185
+   }
+  },
+  "word_swapped": {
+   "n": 185,
+   "as_expected": 185,
+   "statuses": {
+    "altered": 185
+   }
+  },
+  "invalid_label": {
+   "n": 193,
+   "as_expected": 193,
+   "statuses": {
+    "invalid_evidence_id": 193
+   }
+  },
+  "cited_wrong_chunk": {
+   "n": 96,
+   "as_expected": 96,
+   "statuses": {
+    "wrong_chunk": 96
+   }
+  },
+  "curly_quotes": {
+   "n": 68,
+   "as_expected": 68,
+   "statuses": {
+    "typography": 68
+   }
+  },
+  "number": {
+   "n": 94,
+   "as_expected": 94,
+   "statuses": {
+    "altered": 94
+   }
+  },
+  "negation": {
+   "n": 102,
+   "as_expected": 102,
+   "statuses": {
+    "altered": 102
+   }
+  },
+  "whitespace_collapsed": {
+   "n": 62,
+   "as_expected": 62,
+   "statuses": {
+    "whitespace": 62
+   }
+  },
+  "modal": {
+   "n": 25,
+   "as_expected": 25,
+   "statuses": {
+    "altered": 25
+   }
+  }
+ }
+}

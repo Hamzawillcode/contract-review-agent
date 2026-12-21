@@ -1,0 +1,24 @@
+# Experiment 4b: context preparation. One factor changed from G02: retrieved chunks in document order.
+# Oracle evidence is already in document order, so only the retrieved setting is run.
+id = "G03b"
+title = "G02 with retrieved excerpts sorted by position in the contract instead of by rank"
+split = "dev"
+evidence = ["retrieved"]
+retrieved_k = 5
+hypothesis = "Document order keeps related clause parts adjacent and reads more naturally, but loses the 'most relevant first' signal; the net effect is small."
+change = "context.order: given (rank) -> document"
+
+[overrides.generator]
+prompt_version = "v2-grounded"
+output_mode = "schema"
+verification_policy = "report"
+
+[overrides.reflection]
+mode = "off"
+
+[overrides.context]
+order = "document"
+include_headings = true
+include_pages = true
+include_document_title = false
+remove_overlap = false

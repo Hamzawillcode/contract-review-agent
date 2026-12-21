@@ -1,0 +1,20 @@
+# E02 - Query formulation: the category name only ("Governing Law").
+# The shortest possible query: tests whether the description adds or removes signal.
+# Change: eval.formulation only. Everything else = E00.
+
+[experiment]
+id = "E02"
+name = "formulation-name"
+question = "Is the bare category name a better or worse query than the CUAD question?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_name"
+systems = ["bm25", "dense", "hybrid", "rerank"]
+warmup = 10
+
+# Pinned after Phase 1.2 changed the default in config/retrieval.toml from 30 to 20 (E40).
+# This run used 30 (recorded in its run.json); the pin keeps a rerun identical.
+[overrides.rerank]
+candidates = 30

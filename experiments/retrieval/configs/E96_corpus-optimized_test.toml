@@ -1,0 +1,17 @@
+# E96 - FINAL TEST, corpus-wide setting, with the configuration retained after dev tuning
+# (query formulation "category_description"; cross-encoder pool 20, the new default).
+# Compare with E95 (Phase 1.1 configuration, same 41 queries).
+# Note: D returns only its re-scored pool (30 in E95, 20 here), so D's Recall@30 is capped by
+# the pool size; Precision@1/5/10, MRR@10 and nDCG@10 are not affected.
+
+[experiment]
+id = "E96"
+name = "corpus-optimized"
+question = "Does the retained dev configuration also help in the corpus-wide setting?"
+
+[eval]
+split = "test"
+setting = "corpus"
+formulation = "category_description"
+systems = ["bm25", "dense", "hybrid", "rerank"]
+warmup = 3

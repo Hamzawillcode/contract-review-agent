@@ -1,0 +1,194 @@
+# Risk playbook: which extracted clauses (or missing clauses) count as risks, how severe they are,
+# and the position a redline should move the contract towards.
+#
+# Edit this file to change the review policy; no code changes are needed. Each rule refers to one
+# of the 41 CUAD clause types in config/clause_types.json.
+#
+#   trigger      "present": the clause found in the contract is the risk (e.g. uncapped liability)
+#                "absent":  the missing protection is the risk (e.g. no cap on liability)
+#   severity     low | medium | high (weights below)
+#   mitigated_by clause types whose presence lowers the severity one level (e.g. a carve-out)
+#   redline      "amend": rewrite the clause found in the contract
+#                "insert": propose a new clause (for "absent" rules)
+#                "none": flag only
+#   position     the preferred position, given to the redline drafter
+#
+# Contract risk score = 100 * (sum of the weights of triggered rules) / (sum of all rule weights).
+# Perspective: the party receiving the contract for review (generic commercial counterparty).
+
+[playbook]
+name = "Default commercial playbook"
+version = "1"
+
+[severity_weights]
+low = 1
+medium = 2
+high = 3
+
+[bands]  # risk score thresholds (0-100): score >= threshold -> band
+medium = 20
+high = 40
+
+[[rules]]
+id = "uncapped-liability"
+category = "Uncapped Liability"
+trigger = "present"
+severity = "high"
+redline = "amend"
+issue = "A party's liability is uncapped for some claims, so exposure is unlimited."
+position = "Liability is capped at the fees paid or payable in the 12 months before the claim. Only fraud, wilful misconduct and breach of confidentiality may sit outside the cap."
+
+[[rules]]
+id = "no-liability-cap"
+category = "Cap On Liability"
+trigger = "absent"
+severity = "high"
+redline = "insert"
+issue = "The contract has no cap on liability."
+position = "Insert a mutual limitation of liability: neither party is liable for indirect or consequential loss, and each party's total liability is capped at the fees paid or payable in the 12 months before the claim."
+
+[[rules]]
+id = "non-compete"
+category = "Non-Compete"
+trigger = "present"
+severity = "high"
+mitigated_by = ["Competitive Restriction Exception"]
+redline = "amend"
+issue = "A party is restricted from competing or from operating in a business, territory or sector."
+position = "Limit the restriction to the specific products covered by this agreement, the agreed territory and the term of the agreement plus at most 12 months."
+
+[[rules]]
+id = "exclusivity"
+category = "Exclusivity"
+trigger = "present"
+severity = "medium"
+mitigated_by = ["Competitive Restriction Exception"]
+redline = "amend"
+issue = "The contract imposes an exclusive dealing commitment."
+position = "Make the relationship non-exclusive, or make exclusivity conditional on the other party meeting agreed minimum volumes, with the right to end exclusivity on 30 days' notice if they are missed."
+
+[[rules]]
+id = "ip-assignment"
+category = "Ip Ownership Assignment"
+trigger = "present"
+severity = "high"
+redline = "amend"
+issue = "Intellectual property created by one party is assigned to the other party."
+position = "Only deliverables created specifically for and paid for under this agreement are assigned. Each party keeps its pre-existing and independently developed IP, and receives a licence to use the other party's background IP as needed."
+
+[[rules]]
+id = "liquidated-damages"
+category = "Liquidated Damages"
+trigger = "present"
+severity = "medium"
+redline = "amend"
+issue = "The contract fixes liquidated damages or a termination fee."
+position = "Liquidated damages must be a genuine pre-estimate of loss, capped at 10% of the annual fees, and the sole remedy for the breach they cover."
+
+[[rules]]
+id = "termination-for-convenience"
+category = "Termination For Convenience"
+trigger = "present"
+severity = "medium"
+redline = "amend"
+issue = "A party can end the agreement without cause."
+position = "Either party may terminate for convenience on at least 90 days' written notice, and the terminating party pays for work performed and committed costs up to the termination date."
+
+[[rules]]
+id = "change-of-control"
+category = "Change Of Control"
+trigger = "present"
+severity = "medium"
+redline = "amend"
+issue = "A change of control of a party triggers termination rights, consent or notice."
+position = "A change of control requires only written notice. The other party may terminate only if control passes to its direct competitor, within 60 days of that notice."
+
+[[rules]]
+id = "anti-assignment"
+category = "Anti-Assignment"
+trigger = "present"
+severity = "low"
+redline = "amend"
+issue = "Assignment of the agreement needs the other party's consent."
+position = "Either party may assign without consent to an affiliate or to a successor in a merger or sale of the relevant business, on written notice; other assignments need consent not to be unreasonably withheld."
+
+[[rules]]
+id = "most-favored-nation"
+category = "Most Favored Nation"
+trigger = "present"
+severity = "medium"
+redline = "amend"
+issue = "A most-favoured-nation clause obliges a party to match better terms given to others."
+position = "The obligation applies only to customers buying comparable volumes on substantially similar terms, is checked at most once a year, and applies prospectively only."
+
+[[rules]]
+id = "minimum-commitment"
+category = "Minimum Commitment"
+trigger = "present"
+severity = "medium"
+redline = "amend"
+issue = "A party must buy or pay a minimum amount."
+position = "Shortfalls are carried forward to the next period instead of being paid as a penalty, and the minimum falls away if the other party materially breaches or cannot supply."
+
+[[rules]]
+id = "no-solicit-customers"
+category = "No-Solicit Of Customers"
+trigger = "present"
+severity = "medium"
+redline = "amend"
+issue = "A party may not solicit or deal with the other party's customers."
+position = "Limit the restriction to customers the party actually dealt with under this agreement, for the term plus at most 12 months, and exclude general advertising and customers who approach the party unsolicited."
+
+[[rules]]
+id = "no-solicit-employees"
+category = "No-Solicit Of Employees"
+trigger = "present"
+severity = "low"
+redline = "amend"
+issue = "A party may not solicit or hire the other party's staff."
+position = "The restriction is mutual, lasts for the term plus at most 12 months, covers only staff directly involved in this agreement, and excludes responses to general job advertisements."
+
+[[rules]]
+id = "covenant-not-to-sue"
+category = "Covenant Not To Sue"
+trigger = "present"
+severity = "medium"
+redline = "amend"
+issue = "A party gives up the right to challenge the other party's IP or to bring certain claims."
+position = "The covenant covers only the licensed IP during the term and does not prevent claims for breach of this agreement."
+
+[[rules]]
+id = "rofr"
+category = "Rofr/Rofo/Rofn"
+trigger = "present"
+severity = "low"
+redline = "amend"
+issue = "A party holds a right of first refusal, offer or negotiation."
+position = "The right must be exercised within 15 business days of written notice, after which the granting party is free to deal with third parties on terms no more favourable than those offered."
+
+[[rules]]
+id = "price-restrictions"
+category = "Price Restrictions"
+trigger = "present"
+severity = "low"
+redline = "amend"
+issue = "A party is restricted in changing its prices."
+position = "Prices may be adjusted once a year by up to the change in the consumer price index, with 60 days' written notice."
+
+[[rules]]
+id = "no-governing-law"
+category = "Governing Law"
+trigger = "absent"
+severity = "low"
+redline = "insert"
+issue = "The contract does not say which law governs it."
+position = "Insert a governing law clause naming one jurisdiction and its courts for disputes."
+
+[[rules]]
+id = "no-insurance"
+category = "Insurance"
+trigger = "absent"
+severity = "low"
+redline = "none"
+issue = "Neither party is required to maintain insurance."
+position = "Consider requiring general and professional liability insurance proportionate to the contract value."

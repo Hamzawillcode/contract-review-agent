@@ -1,0 +1,2534 @@
+{
+ "dev_baseline_rerank_effect": {
+  "Effective Date": 0.3312236286919832,
+  "Agreement Date": 0.3157894736842105,
+  "Unlimited/All-You-Can-Eat-License": 0.25,
+  "Parties": 0.09158415841584155,
+  "Uncapped Liability": 0.0625,
+  "Joint Ip Ownership": -0.625,
+  "Competitive Restriction Exception": -0.4318181818181818,
+  "Covenant Not To Sue": -0.42647058823529405,
+  "Affiliate License-Licensor": -0.39999999999999997,
+  "Revenue/Profit Sharing": -0.36083333333333334
+ },
+ "dev_formulation_rerank_effect": {
+  "Agreement Date": 0.32631578947368417,
+  "Document Name": 0.2941176470588235,
+  "Effective Date": 0.21518987341772144,
+  "Parties": 0.11798679867986797,
+  "Affiliate License-Licensee": 0.10416666666666663,
+  "Joint Ip Ownership": -0.33333333333333337,
+  "Most Favored Nation": -0.25,
+  "Covenant Not To Sue": -0.16176470588235292,
+  "Post-Termination Services": -0.15909090909090912,
+  "Revenue/Profit Sharing": -0.14750000000000002
+ },
+ "steps": [
+  {
+   "experiment": "E01",
+   "change": "Query: template words removed (`category_description`)",
+   "a": "E00-baseline",
+   "b": "E01-formulation-description",
+   "system": "rerank",
+   "decision": "kept",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.5539948612288262,
+     "b": 0.7064516185143007,
+     "diff": 0.1524567572854745,
+     "low": 0.1313850642461812,
+     "high": 0.17501741220985365,
+     "better": 288,
+     "worse": 27,
+     "same": 1057,
+     "significant": true
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.46747217594520807,
+     "b": 0.6053536720810774,
+     "diff": 0.1378814961358693,
+     "low": 0.11822070269431295,
+     "high": 0.15852792846771532,
+     "better": 567,
+     "worse": 104,
+     "same": 701,
+     "significant": true
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.4600541452689582,
+     "b": 0.6019673346265599,
+     "diff": 0.14191318935760167,
+     "low": 0.1238805922582671,
+     "high": 0.16126520927586643,
+     "better": 530,
+     "worse": 109,
+     "same": 733,
+     "significant": true
+    }
+   }
+  },
+  {
+   "experiment": "E01",
+   "change": "(same change, hybrid C)",
+   "a": "E00-baseline",
+   "b": "E01-formulation-description",
+   "system": "hybrid",
+   "decision": "kept",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.61671699089702,
+     "b": 0.6670846747195144,
+     "diff": 0.05036768382249432,
+     "low": 0.034388781262242485,
+     "high": 0.06740278000462424,
+     "better": 123,
+     "worse": 37,
+     "same": 1212,
+     "significant": true
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5427865704104771,
+     "b": 0.5951952889999538,
+     "diff": 0.0524087185894766,
+     "low": 0.04210592479581824,
+     "high": 0.06317746496067209,
+     "better": 353,
+     "worse": 98,
+     "same": 921,
+     "significant": true
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.5322613454463694,
+     "b": 0.5821297125787012,
+     "diff": 0.04986836713233181,
+     "low": 0.04055297232636567,
+     "high": 0.06014810107572574,
+     "better": 303,
+     "worse": 107,
+     "same": 962,
+     "significant": true
+    }
+   }
+  },
+  {
+   "experiment": "E02",
+   "change": "Query: category name only",
+   "a": "E01-formulation-description",
+   "b": "E02-formulation-name",
+   "system": "rerank",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.7064516185143007,
+     "b": 0.6855818157385213,
+     "diff": -0.020869802775779458,
+     "low": -0.04076911802362151,
+     "high": -0.0014134274570212974,
+     "better": 128,
+     "worse": 149,
+     "same": 1095,
+     "significant": true
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.6053536720810774,
+     "b": 0.5917204636956824,
+     "diff": -0.013633208385394972,
+     "low": -0.03173894745649002,
+     "high": 0.004125021693157805,
+     "better": 259,
+     "worse": 331,
+     "same": 782,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.6019673346265599,
+     "b": 0.5872014599752937,
+     "diff": -0.014765874651266239,
+     "low": -0.032564368255725146,
+     "high": 0.002521484033063188,
+     "better": 266,
+     "worse": 311,
+     "same": 795,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E10",
+   "change": "BM25 k1 = 0.5, b = 1.0 (best of 20-point grid)",
+   "a": "E10-bm25-grid_k1-1.2_b-0.75",
+   "b": "E10-bm25-grid_k1-0.5_b-1.0",
+   "system": "bm25",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.6422792566196356,
+     "b": 0.6453040379607435,
+     "diff": 0.003024781341107872,
+     "low": -0.0037876842956641853,
+     "high": 0.009797249051613013,
+     "better": 31,
+     "worse": 29,
+     "same": 1312,
+     "significant": false
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5611900712666019,
+     "b": 0.5530244921097691,
+     "diff": -0.008165579156832801,
+     "low": -0.014120295499274986,
+     "high": -0.001980871256784827,
+     "better": 124,
+     "worse": 145,
+     "same": 1103,
+     "significant": true
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.551778917881716,
+     "b": 0.5471726045448675,
+     "diff": -0.004606313336848431,
+     "low": -0.009636733977002033,
+     "high": 0.0005773077774650636,
+     "better": 95,
+     "worse": 139,
+     "same": 1138,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E11",
+   "change": "BM25 keeps negations (no, not)",
+   "a": "E01-formulation-description",
+   "b": "E11-bm25-stopwords_stopwords-en_keep_negations",
+   "system": "bm25",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.6422792566196356,
+     "b": 0.641003746415554,
+     "diff": -0.0012755102040816326,
+     "low": -0.003169606270310635,
+     "high": 0.0,
+     "better": 1,
+     "worse": 4,
+     "same": 1367,
+     "significant": false
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5611900712666019,
+     "b": 0.5616516844833171,
+     "diff": 0.0004616132167152575,
+     "low": -0.0009207319540542331,
+     "high": 0.001828450752667325,
+     "better": 22,
+     "worse": 18,
+     "same": 1332,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.551778917881716,
+     "b": 0.551672312310666,
+     "diff": -0.00010660557104976086,
+     "low": -0.0012788602074835151,
+     "high": 0.0010010783467739332,
+     "better": 14,
+     "worse": 18,
+     "same": 1340,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E11",
+   "change": "BM25 removes no stopwords",
+   "a": "E01-formulation-description",
+   "b": "E11-bm25-stopwords_stopwords-none",
+   "system": "bm25",
+   "decision": "component only",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.6422792566196356,
+     "b": 0.655034358660452,
+     "diff": 0.012755102040816329,
+     "low": 0.002430735613854322,
+     "high": 0.023893215726816967,
+     "better": 50,
+     "worse": 33,
+     "same": 1289,
+     "significant": true
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5611900712666019,
+     "b": 0.5674140404461104,
+     "diff": 0.006223969179508537,
+     "low": -0.0015746357428568023,
+     "high": 0.014476617994253907,
+     "better": 179,
+     "worse": 125,
+     "same": 1068,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.551778917881716,
+     "b": 0.5599596036041821,
+     "diff": 0.008180685722466169,
+     "low": 0.0010209109746403214,
+     "high": 0.01615304298421462,
+     "better": 147,
+     "worse": 123,
+     "same": 1102,
+     "significant": true
+    }
+   }
+  },
+  {
+   "experiment": "E13",
+   "change": "(same change, full pipeline D)",
+   "a": "E01-formulation-description",
+   "b": "E13-bm25-no-stopwords-pipeline",
+   "system": "rerank",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.7064516185143007,
+     "b": 0.7071804814880616,
+     "diff": 0.0007288629737609329,
+     "low": -0.0026783005937708534,
+     "high": 0.00453254417156047,
+     "better": 5,
+     "worse": 3,
+     "same": 1364,
+     "significant": false
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.6053536720810774,
+     "b": 0.6051219977787032,
+     "diff": -0.0002316743023740108,
+     "low": -0.0013800716406294504,
+     "high": 0.0011314517024245828,
+     "better": 20,
+     "worse": 21,
+     "same": 1331,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.6019673346265599,
+     "b": 0.6026435029233367,
+     "diff": 0.0006761682967767731,
+     "low": -0.0009809946176729772,
+     "high": 0.0026046050164269816,
+     "better": 12,
+     "worse": 6,
+     "same": 1354,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E12",
+   "change": "BM25 without stemming",
+   "a": "E01-formulation-description",
+   "b": "E12-bm25-no-stemming",
+   "system": "bm25",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.6422792566196356,
+     "b": 0.6037741777173264,
+     "diff": -0.038505078902309225,
+     "low": -0.05197425095504159,
+     "high": -0.02531691990486457,
+     "better": 68,
+     "worse": 135,
+     "same": 1169,
+     "significant": true
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5611900712666019,
+     "b": 0.5293422300893146,
+     "diff": -0.03184784117728724,
+     "low": -0.045274065135202046,
+     "high": -0.016881465109419184,
+     "better": 233,
+     "worse": 275,
+     "same": 864,
+     "significant": true
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.551778917881716,
+     "b": 0.517721537088119,
+     "diff": -0.034057380793596916,
+     "low": -0.04597076783014419,
+     "high": -0.022203712688052386,
+     "better": 209,
+     "worse": 267,
+     "same": 896,
+     "significant": true
+    }
+   }
+  },
+  {
+   "experiment": "E20",
+   "change": "Dense without BGE query instruction",
+   "a": "E01-formulation-description",
+   "b": "E20-dense-no-instruction",
+   "system": "dense",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.60343931861789,
+     "b": 0.5867043933552679,
+     "diff": -0.016734925262622057,
+     "low": -0.02698624487973058,
+     "high": -0.00657125366681064,
+     "better": 31,
+     "worse": 59,
+     "same": 1282,
+     "significant": true
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5251590772363368,
+     "b": 0.5125668124392614,
+     "diff": -0.012592264797075294,
+     "low": -0.021022459020898963,
+     "high": -0.004153897745944819,
+     "better": 128,
+     "worse": 211,
+     "same": 1033,
+     "significant": true
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.5148514957652007,
+     "b": 0.5015455010108493,
+     "diff": -0.013305994754351371,
+     "low": -0.020234101040165747,
+     "high": -0.006449084738226085,
+     "better": 109,
+     "worse": 156,
+     "same": 1107,
+     "significant": true
+    }
+   }
+  },
+  {
+   "experiment": "E30",
+   "change": "RRF k = 10 (best of 1, 10, 30, 100)",
+   "a": "E01-formulation-description",
+   "b": "E30-rrf-k_rrf_k-10",
+   "system": "hybrid",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.6670846747195144,
+     "b": 0.6732061852142027,
+     "diff": 0.0061215104946883364,
+     "low": -0.0020824862684003863,
+     "high": 0.013953023671400612,
+     "better": 33,
+     "worse": 26,
+     "same": 1313,
+     "significant": false
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5951952889999538,
+     "b": 0.5968572122726642,
+     "diff": 0.001661923272710445,
+     "low": -0.001029171676776388,
+     "high": 0.004667282532406545,
+     "better": 85,
+     "worse": 87,
+     "same": 1200,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.5821297125787012,
+     "b": 0.5856954398356555,
+     "diff": 0.003565727256954308,
+     "low": -0.00047801102108755133,
+     "high": 0.007776657507663607,
+     "better": 62,
+     "worse": 63,
+     "same": 1247,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E31",
+   "change": "RRF dense weight 0.5 (best of 0.5, 0.75, 1.5)",
+   "a": "E01-formulation-description",
+   "b": "E31-rrf-weights_dense_weight-0.5",
+   "system": "hybrid",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.6670846747195144,
+     "b": 0.6745361417008647,
+     "diff": 0.007451466981350363,
+     "low": -0.0028674987910989515,
+     "high": 0.0179650174260256,
+     "better": 47,
+     "worse": 33,
+     "same": 1292,
+     "significant": false
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5951952889999538,
+     "b": 0.5937572307834699,
+     "diff": -0.0014380582164838726,
+     "low": -0.008773561907469325,
+     "high": 0.006395368744213027,
+     "better": 162,
+     "worse": 155,
+     "same": 1055,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.5821297125787012,
+     "b": 0.5835526497836091,
+     "diff": 0.0014229372049078333,
+     "low": -0.005619935050819318,
+     "high": 0.008576004632166992,
+     "better": 156,
+     "worse": 139,
+     "same": 1077,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E32",
+   "change": "Candidate depth BM25 10 / dense 100 (best of 9)",
+   "a": "E01-formulation-description",
+   "b": "E32-candidate-depth_bm25_top_k-10_dense_top_k-100",
+   "system": "hybrid",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.6670846747195144,
+     "b": 0.6740215728553921,
+     "diff": 0.006936898135877728,
+     "low": -0.001524554287203094,
+     "high": 0.01553101705517898,
+     "better": 31,
+     "worse": 21,
+     "same": 1320,
+     "significant": false
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.5951952889999538,
+     "b": 0.5945557985098802,
+     "diff": -0.0006394904900735802,
+     "low": -0.0031111427980338633,
+     "high": 0.0018205506156401606,
+     "better": 96,
+     "worse": 55,
+     "same": 1221,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.5821297125787012,
+     "b": 0.5851703745147145,
+     "diff": 0.0030406619360133775,
+     "low": -0.0007617459301748761,
+     "high": 0.0068708317373210375,
+     "better": 44,
+     "worse": 21,
+     "same": 1307,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E40",
+   "change": "Cross-encoder pool 50 instead of 30",
+   "a": "E01-formulation-description",
+   "b": "E40-rerank-candidates_candidates-50",
+   "system": "rerank",
+   "decision": "rejected",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.7064516185143007,
+     "b": 0.7091414699650851,
+     "diff": 0.0026898514507843955,
+     "low": -0.001436902760946803,
+     "high": 0.007553857563755764,
+     "better": 10,
+     "worse": 7,
+     "same": 1355,
+     "significant": false
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.6053536720810774,
+     "b": 0.605599807950391,
+     "diff": 0.00024613586931371197,
+     "low": -0.0016072030776748583,
+     "high": 0.0024048321793994983,
+     "better": 15,
+     "worse": 47,
+     "same": 1310,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.6019673346265599,
+     "b": 0.6032340176658932,
+     "diff": 0.001266683039333288,
+     "low": -0.0009027540238608715,
+     "high": 0.003935498681109367,
+     "better": 10,
+     "worse": 16,
+     "same": 1346,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E40",
+   "change": "Cross-encoder pool 20 instead of 30 (latency)",
+   "a": "E01-formulation-description",
+   "b": "E40-rerank-candidates_candidates-20",
+   "system": "rerank",
+   "decision": "kept (latency)",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.7064516185143007,
+     "b": 0.7027115943661133,
+     "diff": -0.0037400241481874135,
+     "low": -0.00943639434535793,
+     "high": 0.0018483466322447462,
+     "better": 12,
+     "worse": 15,
+     "same": 1345,
+     "significant": false
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.6053536720810774,
+     "b": 0.6060426211300847,
+     "diff": 0.0006889490490073582,
+     "low": -0.0016052683354967408,
+     "high": 0.0031210536378993205,
+     "better": 70,
+     "worse": 28,
+     "same": 1274,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.6019673346265599,
+     "b": 0.6020473847377998,
+     "diff": 8.005011123985993e-05,
+     "low": -0.0030046177980657474,
+     "high": 0.0030455195700118233,
+     "better": 33,
+     "worse": 16,
+     "same": 1323,
+     "significant": false
+    }
+   }
+  },
+  {
+   "experiment": "E40",
+   "change": "Cross-encoder pool 10 instead of 30 (latency)",
+   "a": "E01-formulation-description",
+   "b": "E40-rerank-candidates_candidates-10",
+   "system": "rerank",
+   "decision": "rejected (latency)",
+   "diffs": {
+    "recall@5": {
+     "metric": "recall@5",
+     "queries": 1372,
+     "a": 0.7064516185143007,
+     "b": 0.6930743798637385,
+     "diff": -0.013377238650562265,
+     "low": -0.025583378780663708,
+     "high": -0.0015615072088447342,
+     "better": 56,
+     "worse": 62,
+     "same": 1254,
+     "significant": true
+    },
+    "mrr@10": {
+     "metric": "mrr@10",
+     "queries": 1372,
+     "a": 0.6053536720810774,
+     "b": 0.6023878939330833,
+     "diff": -0.0029657781479938907,
+     "low": -0.00988382250129034,
+     "high": 0.0030875832008476363,
+     "better": 164,
+     "worse": 101,
+     "same": 1107,
+     "significant": false
+    },
+    "ndcg@5": {
+     "metric": "ndcg@5",
+     "queries": 1372,
+     "a": 0.6019673346265599,
+     "b": 0.5979927441353801,
+     "diff": -0.003974590491179794,
+     "low": -0.011516133839029679,
+     "high": 0.003112220372367613,
+     "better": 104,
+     "worse": 64,
+     "same": 1204,
+     "significant": false
+    }
+   }
+  }
+ ],
+ "bm25_grid": {
+  "k1=0.5,b=0.25": {
+   "recall@5": 0.6331722031612702,
+   "mrr@10": 0.539001110648341
+  },
+  "k1=0.5,b=0.5": {
+   "recall@5": 0.6368286657463043,
+   "mrr@10": 0.5478368388171595
+  },
+  "k1=0.5,b=0.75": {
+   "recall@5": 0.6413661532830629,
+   "mrr@10": 0.5552350872321717
+  },
+  "k1=0.5,b=1.0": {
+   "recall@5": 0.6453040379607435,
+   "mrr@10": 0.5530244921097691
+  },
+  "k1=0.9,b=0.25": {
+   "recall@5": 0.6371283094132948,
+   "mrr@10": 0.5501521356842056
+  },
+  "k1=0.9,b=0.5": {
+   "recall@5": 0.6421996917077092,
+   "mrr@10": 0.559085045582859
+  },
+  "k1=0.9,b=0.75": {
+   "recall@5": 0.6444962148314918,
+   "mrr@10": 0.5609910801055115
+  },
+  "k1=0.9,b=1.0": {
+   "recall@5": 0.6432065322918092,
+   "mrr@10": 0.5567419825072886
+  },
+  "k1=1.2,b=0.25": {
+   "recall@5": 0.6344497379847234,
+   "mrr@10": 0.5554751492433708
+  },
+  "k1=1.2,b=0.5": {
+   "recall@5": 0.6424811138003558,
+   "mrr@10": 0.5630836688416863
+  },
+  "k1=1.2,b=0.75": {
+   "recall@5": 0.6422792566196356,
+   "mrr@10": 0.5611900712666019
+  },
+  "k1=1.2,b=1.0": {
+   "recall@5": 0.6392336951192636,
+   "mrr@10": 0.5560865842935814
+  },
+  "k1=1.6,b=0.25": {
+   "recall@5": 0.6362342953450825,
+   "mrr@10": 0.5570069184136239
+  },
+  "k1=1.6,b=0.5": {
+   "recall@5": 0.6411443128462079,
+   "mrr@10": 0.5637532393909945
+  },
+  "k1=1.6,b=0.75": {
+   "recall@5": 0.6406714196072796,
+   "mrr@10": 0.5599562103753065
+  },
+  "k1=1.6,b=1.0": {
+   "recall@5": 0.6341247127508061,
+   "mrr@10": 0.5493177032717849
+  },
+  "k1=2.0,b=0.25": {
+   "recall@5": 0.6374560085201485,
+   "mrr@10": 0.5583642810865843
+  },
+  "k1=2.0,b=0.5": {
+   "recall@5": 0.6419356497891484,
+   "mrr@10": 0.5670877874959508
+  },
+  "k1=2.0,b=0.75": {
+   "recall@5": 0.6406457225152561,
+   "mrr@10": 0.5613086561155074
+  },
+  "k1=2.0,b=1.0": {
+   "recall@5": 0.6306626136254416,
+   "mrr@10": 0.5463163496691193
+  }
+ },
+ "bm25_text": {
+  "Snowball stemming + English stopwords (default)": {
+   "recall@5": 0.6422792566196356,
+   "mrr@10": 0.5611900712666019,
+   "ndcg@5": 0.551778917881716
+  },
+  "Keep negations (no, not)": {
+   "recall@5": 0.641003746415554,
+   "mrr@10": 0.5616516844833171,
+   "ndcg@5": 0.551672312310666
+  },
+  "No stopword removal": {
+   "recall@5": 0.655034358660452,
+   "mrr@10": 0.5674140404461104,
+   "ndcg@5": 0.5599596036041821
+  },
+  "No stemming": {
+   "recall@5": 0.6037741777173264,
+   "mrr@10": 0.5293422300893146,
+   "ndcg@5": 0.517721537088119
+  }
+ },
+ "dense_variants": {
+  "BGE with query instruction, HNSW settings (default)": {
+   "recall@5": 0.60343931861789,
+   "mrr@10": 0.5251590772363368,
+   "ndcg@5": 0.5148514957652007
+  },
+  "No query instruction": {
+   "recall@5": 0.5867043933552679,
+   "mrr@10": 0.5125668124392614,
+   "ndcg@5": 0.5015455010108493
+  },
+  "Exact search forced (`exact_search = true`)": {
+   "recall@5": 0.60343931861789,
+   "mrr@10": 0.5251590772363368,
+   "ndcg@5": 0.5148514957652007
+  }
+ },
+ "fusion_variants": {
+  "RRF k = 60, weights 1 / 1, depth 50 / 50 (default)": {
+   "recall@5": 0.6670846747195144,
+   "mrr@10": 0.5951952889999538,
+   "ndcg@5": 0.5821297125787012
+  },
+  "RRF k = 1": {
+   "recall@5": 0.6584967733109133,
+   "mrr@10": 0.5914153246332546,
+   "ndcg@5": 0.5758663638424543
+  },
+  "RRF k = 10": {
+   "recall@5": 0.6732061852142027,
+   "mrr@10": 0.5968572122726642,
+   "ndcg@5": 0.5856954398356555
+  },
+  "RRF k = 30": {
+   "recall@5": 0.6718830226301071,
+   "mrr@10": 0.5947848697302051,
+   "ndcg@5": 0.5838699259149168
+  },
+  "RRF k = 100": {
+   "recall@5": 0.6666898739420606,
+   "mrr@10": 0.5948777129899578,
+   "ndcg@5": 0.5819714054320271
+  },
+  "Dense weight 0.5": {
+   "recall@5": 0.6745361417008647,
+   "mrr@10": 0.5937572307834699,
+   "ndcg@5": 0.5835526497836091
+  },
+  "Dense weight 0.75": {
+   "recall@5": 0.6722098540429444,
+   "mrr@10": 0.5914390416030357,
+   "ndcg@5": 0.5810460699938962
+  },
+  "Dense weight 1.5": {
+   "recall@5": 0.6637787605170987,
+   "mrr@10": 0.5836422324031654,
+   "ndcg@5": 0.572733342620338
+  },
+  "Depth BM25 10 / dense 10": {
+   "recall@5": 0.6640835658510585,
+   "mrr@10": 0.5917919038363645,
+   "ndcg@5": 0.5798447792475423
+  },
+  "Depth BM25 10 / dense 20": {
+   "recall@5": 0.6706922309145341,
+   "mrr@10": 0.5953161876995696,
+   "ndcg@5": 0.5837870350750606
+  },
+  "Depth BM25 10 / dense 100": {
+   "recall@5": 0.6740215728553921,
+   "mrr@10": 0.5945557985098802,
+   "ndcg@5": 0.5851703745147145
+  },
+  "Depth BM25 20 / dense 10": {
+   "recall@5": 0.6506965378321065,
+   "mrr@10": 0.5880842473043639,
+   "ndcg@5": 0.5732029971991265
+  },
+  "Depth BM25 20 / dense 20": {
+   "recall@5": 0.6661302113014941,
+   "mrr@10": 0.5942356194178351,
+   "ndcg@5": 0.5814031231128614
+  },
+  "Depth BM25 20 / dense 100": {
+   "recall@5": 0.6662343345834599,
+   "mrr@10": 0.5950957934194085,
+   "ndcg@5": 0.5817156314738681
+  },
+  "Depth BM25 100 / dense 10": {
+   "recall@5": 0.6461237903657728,
+   "mrr@10": 0.5848260562728492,
+   "ndcg@5": 0.5714306387979766
+  },
+  "Depth BM25 100 / dense 20": {
+   "recall@5": 0.6667375971129615,
+   "mrr@10": 0.5938202832153269,
+   "ndcg@5": 0.581942435920731
+  },
+  "Depth BM25 100 / dense 100": {
+   "recall@5": 0.6670846747195144,
+   "mrr@10": 0.5952924707297885,
+   "ndcg@5": 0.5821297125787012
+  }
+ },
+ "stopwords_pipeline_rerank": {
+  "D, default stopwords (E01)": {
+   "recall@5": 0.7064516185143007,
+   "mrr@10": 0.6053536720810774,
+   "ndcg@5": 0.6019673346265599
+  },
+  "D, no stopword removal (E13)": {
+   "recall@5": 0.7071804814880616,
+   "mrr@10": 0.6051219977787032,
+   "ndcg@5": 0.6026435029233367
+  }
+ },
+ "stopwords_pipeline_hybrid": {
+  "C, default stopwords (E01)": {
+   "recall@5": 0.6670846747195144,
+   "mrr@10": 0.5951952889999538,
+   "ndcg@5": 0.5821297125787012
+  },
+  "C, no stopword removal (E13)": {
+   "recall@5": 0.664955019874845,
+   "mrr@10": 0.5963646513026979,
+   "ndcg@5": 0.582917978676356
+  }
+ },
+ "rerank_pool": {
+  "sizes": [
+   5,
+   10,
+   20,
+   30,
+   50
+  ],
+  "recall@5": [
+   0.6670846747195144,
+   0.6930743798637385,
+   0.7027115943661133,
+   0.7064516185143007,
+   0.7091414699650851
+  ],
+  "mrr@10": [
+   0.5819849368318756,
+   0.6023878939330833,
+   0.6060426211300847,
+   0.6053536720810774,
+   0.605599807950391
+  ],
+  "rerank_ms": [
+   37.050937418825924,
+   66.21439597802237,
+   121.09224998857826,
+   137.76968698948622,
+   223.05131301982328
+  ],
+  "hybrid_recall@5": 0.6670846747195144
+ },
+ "per_category_test": {
+  "Uncapped Liability": {
+   "random": 0.12281825724474388,
+   "bm25": 0.9230769230769231,
+   "dense": 0.9615384615384616,
+   "hybrid": 0.9615384615384616,
+   "rerank": 1.0,
+   "queries": 13
+  },
+  "Governing Law": {
+   "random": 0.16608705519103042,
+   "bm25": 0.9578313253012049,
+   "dense": 0.9427710843373494,
+   "hybrid": 0.9397590361445783,
+   "rerank": 0.9698795180722891,
+   "queries": 83
+  },
+  "Notice Period To Terminate Renewal": {
+   "random": 0.16392446760522225,
+   "bm25": 0.875,
+   "dense": 0.9375,
+   "hybrid": 0.9375,
+   "rerank": 0.96875,
+   "queries": 16
+  },
+  "Expiration Date": {
+   "random": 0.17392344705579413,
+   "bm25": 0.8846153846153846,
+   "dense": 0.9615384615384616,
+   "hybrid": 0.9230769230769231,
+   "rerank": 0.9615384615384616,
+   "queries": 78
+  },
+  "Renewal Term": {
+   "random": 0.14377581899122432,
+   "bm25": 0.9148351648351648,
+   "dense": 0.9725274725274725,
+   "hybrid": 0.9725274725274725,
+   "rerank": 0.9587912087912088,
+   "queries": 26
+  },
+  "Termination For Convenience": {
+   "random": 0.131637108380555,
+   "bm25": 0.82183908045977,
+   "dense": 0.9770114942528736,
+   "hybrid": 0.8908045977011494,
+   "rerank": 0.9425287356321839,
+   "queries": 29
+  },
+  "Insurance": {
+   "random": 0.11001674678892887,
+   "bm25": 0.9368303571428571,
+   "dense": 0.8521577380952381,
+   "hybrid": 0.9328125,
+   "rerank": 0.8587053571428571,
+   "queries": 32
+  },
+  "Affiliate License-Licensee": {
+   "random": 0.10461106886250655,
+   "bm25": 0.8819444444444443,
+   "dense": 0.8055555555555555,
+   "hybrid": 0.9097222222222222,
+   "rerank": 0.8472222222222222,
+   "queries": 12
+  },
+  "Anti-Assignment": {
+   "random": 0.16635663607014356,
+   "bm25": 0.918287037037037,
+   "dense": 0.8465277777777778,
+   "hybrid": 0.8881944444444443,
+   "rerank": 0.8164351851851852,
+   "queries": 72
+  },
+  "Joint Ip Ownership": {
+   "random": 0.0867568014750802,
+   "bm25": 0.9523809523809523,
+   "dense": 0.4523809523809524,
+   "hybrid": 0.9523809523809523,
+   "rerank": 0.8095238095238094,
+   "queries": 7
+  },
+  "Source Code Escrow": {
+   "random": 0.03571428571428571,
+   "bm25": 0.8,
+   "dense": 0.8,
+   "hybrid": 0.8,
+   "rerank": 0.8,
+   "queries": 1
+  },
+  "Warranty Duration": {
+   "random": 0.11615814333555466,
+   "bm25": 0.7166666666666666,
+   "dense": 0.7333333333333333,
+   "hybrid": 0.7666666666666666,
+   "rerank": 0.7666666666666666,
+   "queries": 10
+  },
+  "Effective Date": {
+   "random": 0.21436620379735044,
+   "bm25": 0.7047619047619047,
+   "dense": 0.5285714285714286,
+   "hybrid": 0.6476190476190475,
+   "rerank": 0.7571428571428571,
+   "queries": 70
+  },
+  "Competitive Restriction Exception": {
+   "random": 0.08977064180822411,
+   "bm25": 0.71875,
+   "dense": 0.71875,
+   "hybrid": 0.8125,
+   "rerank": 0.75,
+   "queries": 16
+  },
+  "No-Solicit Of Employees": {
+   "random": 0.09206418848006381,
+   "bm25": 0.85,
+   "dense": 0.8,
+   "hybrid": 0.8833333333333332,
+   "rerank": 0.75,
+   "queries": 10
+  },
+  "Agreement Date": {
+   "random": 0.26582154734921454,
+   "bm25": 0.4838709677419355,
+   "dense": 0.3763440860215054,
+   "hybrid": 0.45161290322580644,
+   "rerank": 0.7419354838709677,
+   "queries": 93
+  },
+  "Non-Transferable License": {
+   "random": 0.08548157571876147,
+   "bm25": 0.7909090909090909,
+   "dense": 0.5242424242424243,
+   "hybrid": 0.7075757575757575,
+   "rerank": 0.7303030303030303,
+   "queries": 22
+  },
+  "Affiliate License-Licensor": {
+   "random": 0.06752538610296481,
+   "bm25": 0.6041666666666666,
+   "dense": 0.4166666666666667,
+   "hybrid": 0.3541666666666667,
+   "rerank": 0.7291666666666666,
+   "queries": 6
+  },
+  "Third Party Beneficiary": {
+   "random": 0.06468786122853278,
+   "bm25": 0.6666666666666666,
+   "dense": 0.7777777777777777,
+   "hybrid": 0.6666666666666666,
+   "rerank": 0.7222222222222223,
+   "queries": 6
+  },
+  "Audit Rights": {
+   "random": 0.09309220650242678,
+   "bm25": 0.8078320802005013,
+   "dense": 0.6048872180451128,
+   "hybrid": 0.724874686716792,
+   "rerank": 0.7219924812030074,
+   "queries": 38
+  },
+  "Irrevocable Or Perpetual License": {
+   "random": 0.0982036928035441,
+   "bm25": 0.9010989010989012,
+   "dense": 0.8241758241758242,
+   "hybrid": 0.8241758241758242,
+   "rerank": 0.7087912087912088,
+   "queries": 13
+  },
+  "Non-Compete": {
+   "random": 0.07670447297634371,
+   "bm25": 0.5670289855072463,
+   "dense": 0.7717391304347826,
+   "hybrid": 0.75,
+   "rerank": 0.6847826086956521,
+   "queries": 23
+  },
+  "License Grant": {
+   "random": 0.10810292248629666,
+   "bm25": 0.7391746031746032,
+   "dense": 0.6372380952380952,
+   "hybrid": 0.7514761904761904,
+   "rerank": 0.6838253968253969,
+   "queries": 50
+  },
+  "Cap On Liability": {
+   "random": 0.12725504010936708,
+   "bm25": 0.6962121212121213,
+   "dense": 0.6992424242424242,
+   "hybrid": 0.7272727272727272,
+   "rerank": 0.6821969696969696,
+   "queries": 44
+  },
+  "Change Of Control": {
+   "random": 0.08718135959586584,
+   "bm25": 0.8532051282051281,
+   "dense": 0.6692307692307693,
+   "hybrid": 0.8608974358974358,
+   "rerank": 0.6711538461538462,
+   "queries": 26
+  },
+  "Most Favored Nation": {
+   "random": 0.133147512864494,
+   "bm25": 0.6666666666666666,
+   "dense": 0.6666666666666666,
+   "hybrid": 0.6666666666666666,
+   "rerank": 0.6666666666666666,
+   "queries": 3
+  },
+  "Unlimited/All-You-Can-Eat-License": {
+   "random": 0.12090872384990033,
+   "bm25": 1.0,
+   "dense": 0.6666666666666666,
+   "hybrid": 1.0,
+   "rerank": 0.6666666666666666,
+   "queries": 3
+  },
+  "No-Solicit Of Customers": {
+   "random": 0.15050778467812448,
+   "bm25": 0.6285714285714287,
+   "dense": 0.4571428571428572,
+   "hybrid": 0.7285714285714285,
+   "rerank": 0.6428571428571429,
+   "queries": 7
+  },
+  "Liquidated Damages": {
+   "random": 0.16332284626637658,
+   "bm25": 0.7619047619047619,
+   "dense": 0.6428571428571429,
+   "hybrid": 0.738095238095238,
+   "rerank": 0.5952380952380951,
+   "queries": 14
+  },
+  "Minimum Commitment": {
+   "random": 0.087813255688658,
+   "bm25": 0.7359374999999999,
+   "dense": 0.37604166666666666,
+   "hybrid": 0.5994791666666666,
+   "rerank": 0.5692708333333334,
+   "queries": 32
+  },
+  "Document Name": {
+   "random": 0.2705622734679643,
+   "bm25": 0.21782178217821782,
+   "dense": 0.3613861386138614,
+   "hybrid": 0.3564356435643564,
+   "rerank": 0.5594059405940595,
+   "queries": 101
+  },
+  "Post-Termination Services": {
+   "random": 0.09806988346396468,
+   "bm25": 0.5982758620689655,
+   "dense": 0.5637931034482759,
+   "hybrid": 0.6620689655172415,
+   "rerank": 0.5344827586206896,
+   "queries": 29
+  },
+  "Rofr/Rofo/Rofn": {
+   "random": 0.08635343293604378,
+   "bm25": 0.7338935574229691,
+   "dense": 0.5427170868347339,
+   "hybrid": 0.5378151260504201,
+   "rerank": 0.5182072829131653,
+   "queries": 17
+  },
+  "Exclusivity": {
+   "random": 0.11821101133943858,
+   "bm25": 0.4215007215007215,
+   "dense": 0.3939393939393939,
+   "hybrid": 0.49805194805194797,
+   "rerank": 0.5157287157287157,
+   "queries": 33
+  },
+  "Covenant Not To Sue": {
+   "random": 0.08271507501785799,
+   "bm25": 0.548611111111111,
+   "dense": 0.4166666666666667,
+   "hybrid": 0.3958333333333333,
+   "rerank": 0.5069444444444444,
+   "queries": 24
+  },
+  "Non-Disparagement": {
+   "random": 0.08169715910937422,
+   "bm25": 0.6428571428571429,
+   "dense": 0.35714285714285715,
+   "hybrid": 0.35714285714285715,
+   "rerank": 0.5,
+   "queries": 7
+  },
+  "Ip Ownership Assignment": {
+   "random": 0.09701754415605769,
+   "bm25": 0.45652173913043476,
+   "dense": 0.5340579710144927,
+   "hybrid": 0.48188405797101447,
+   "rerank": 0.40217391304347827,
+   "queries": 23
+  },
+  "Parties": {
+   "random": 0.27024396919960425,
+   "bm25": 0.22549019607843138,
+   "dense": 0.255718954248366,
+   "hybrid": 0.2704248366013072,
+   "rerank": 0.36519607843137253,
+   "queries": 102
+  },
+  "Revenue/Profit Sharing": {
+   "random": 0.15020552052640831,
+   "bm25": 0.44489795918367353,
+   "dense": 0.36462585034013606,
+   "hybrid": 0.3829931972789115,
+   "rerank": 0.19863945578231293,
+   "queries": 35
+  },
+  "Volume Restriction": {
+   "random": 0.11974713171695042,
+   "bm25": 0.35000000000000003,
+   "dense": 0.19117647058823528,
+   "hybrid": 0.2647058823529412,
+   "rerank": 0.11764705882352941,
+   "queries": 17
+  }
+ },
+ "test_baseline_vs_optimized": {
+  "bm25": {
+   "recall@5": {
+    "metric": "recall@5",
+    "queries": 1243,
+    "a": 0.6006981956097,
+    "b": 0.6516964844398473,
+    "diff": 0.05099828883014723,
+    "low": 0.03609986947776361,
+    "high": 0.06591185194750535,
+    "better": 109,
+    "worse": 26,
+    "same": 1108,
+    "significant": true
+   },
+   "mrr@10": {
+    "metric": "mrr@10",
+    "queries": 1243,
+    "a": 0.52029045192762,
+    "b": 0.5647878915578031,
+    "diff": 0.044497439630182996,
+    "low": 0.03123230850685859,
+    "high": 0.05729462712417389,
+    "better": 297,
+    "worse": 84,
+    "same": 862,
+    "significant": true
+   },
+   "ndcg@5": {
+    "metric": "ndcg@5",
+    "queries": 1243,
+    "a": 0.5104382409936599,
+    "b": 0.5574912935028113,
+    "diff": 0.04705305250915141,
+    "low": 0.03578523241167926,
+    "high": 0.05901968228997784,
+    "better": 275,
+    "worse": 84,
+    "same": 884,
+    "significant": true
+   }
+  },
+  "dense": {
+   "recall@5": {
+    "metric": "recall@5",
+    "queries": 1243,
+    "a": 0.5356047836136332,
+    "b": 0.6077404895988967,
+    "diff": 0.0721357059852635,
+    "low": 0.056829041755569035,
+    "high": 0.0887334150080063,
+    "better": 138,
+    "worse": 17,
+    "same": 1088,
+    "significant": true
+   },
+   "mrr@10": {
+    "metric": "mrr@10",
+    "queries": 1243,
+    "a": 0.46581331647703333,
+    "b": 0.5300125145257889,
+    "diff": 0.06419919804875557,
+    "low": 0.053065155657011705,
+    "high": 0.07568924478748446,
+    "better": 349,
+    "worse": 64,
+    "same": 830,
+    "significant": true
+   },
+   "ndcg@5": {
+    "metric": "ndcg@5",
+    "queries": 1243,
+    "a": 0.45255817248025004,
+    "b": 0.5170809195032429,
+    "diff": 0.06452274702299293,
+    "low": 0.05428582524166328,
+    "high": 0.07499772553178768,
+    "better": 290,
+    "worse": 59,
+    "same": 894,
+    "significant": true
+   }
+  },
+  "hybrid": {
+   "recall@5": {
+    "metric": "recall@5",
+    "queries": 1243,
+    "a": 0.6078397757601297,
+    "b": 0.6562837604873004,
+    "diff": 0.04844398472717057,
+    "low": 0.033164861949429296,
+    "high": 0.06484882861380722,
+    "better": 109,
+    "worse": 35,
+    "same": 1099,
+    "significant": true
+   },
+   "mrr@10": {
+    "metric": "mrr@10",
+    "queries": 1243,
+    "a": 0.5448971382599701,
+    "b": 0.59489713825997,
+    "diff": 0.05,
+    "low": 0.0396975868777857,
+    "high": 0.06055203116950274,
+    "better": 300,
+    "worse": 90,
+    "same": 853,
+    "significant": true
+   },
+   "ndcg@5": {
+    "metric": "ndcg@5",
+    "queries": 1243,
+    "a": 0.5277596716051711,
+    "b": 0.5746395385380006,
+    "diff": 0.046879866932829445,
+    "low": 0.03657669727736943,
+    "high": 0.05753510642229493,
+    "better": 263,
+    "worse": 104,
+    "same": 876,
+    "significant": true
+   }
+  },
+  "rerank": {
+   "recall@5": {
+    "metric": "recall@5",
+    "queries": 1243,
+    "a": 0.5383484018439771,
+    "b": 0.6847581376342438,
+    "diff": 0.14640973579026675,
+    "low": 0.1252564961486878,
+    "high": 0.1669961800488725,
+    "better": 259,
+    "worse": 31,
+    "same": 953,
+    "significant": true
+   },
+   "mrr@10": {
+    "metric": "mrr@10",
+    "queries": 1243,
+    "a": 0.46318494681326533,
+    "b": 0.5965917072111763,
+    "diff": 0.13340676039791083,
+    "low": 0.11360757666453011,
+    "high": 0.15375522365320282,
+    "better": 486,
+    "worse": 105,
+    "same": 652,
+    "significant": true
+   },
+   "ndcg@5": {
+    "metric": "ndcg@5",
+    "queries": 1243,
+    "a": 0.4502343811305939,
+    "b": 0.5866889510178137,
+    "diff": 0.13645456988721982,
+    "low": 0.1164338133381318,
+    "high": 0.15619472543359533,
+    "better": 447,
+    "worse": 110,
+    "same": 686,
+    "significant": true
+   }
+  }
+ },
+ "test_within_optimized": {
+  "dense-bm25:recall@5": {
+   "metric": "recall@5",
+   "queries": 1243,
+   "a": 0.6516964844398473,
+   "b": 0.6077404895988967,
+   "diff": -0.04395599484095059,
+   "low": -0.067787608433466,
+   "high": -0.018812257663968247,
+   "better": 125,
+   "worse": 215,
+   "same": 903,
+   "significant": true
+  },
+  "dense-bm25:mrr@10": {
+   "metric": "mrr@10",
+   "queries": 1243,
+   "a": 0.5647878915578031,
+   "b": 0.5300125145257889,
+   "diff": -0.0347753770320142,
+   "low": -0.056271023751139355,
+   "high": -0.013821508962970219,
+   "better": 279,
+   "worse": 360,
+   "same": 604,
+   "significant": true
+  },
+  "dense-bm25:ndcg@5": {
+   "metric": "ndcg@5",
+   "queries": 1243,
+   "a": 0.5574912935028113,
+   "b": 0.5170809195032429,
+   "diff": -0.04041037399956832,
+   "low": -0.06091510228827099,
+   "high": -0.019908487971054423,
+   "better": 260,
+   "worse": 361,
+   "same": 622,
+   "significant": true
+  },
+  "hybrid-bm25:recall@5": {
+   "metric": "recall@5",
+   "queries": 1243,
+   "a": 0.6516964844398473,
+   "b": 0.6562837604873004,
+   "diff": 0.004587276047453037,
+   "low": -0.011840915721844291,
+   "high": 0.020333429336115205,
+   "better": 90,
+   "worse": 94,
+   "same": 1059,
+   "significant": false
+  },
+  "hybrid-bm25:mrr@10": {
+   "metric": "mrr@10",
+   "queries": 1243,
+   "a": 0.5647878915578031,
+   "b": 0.59489713825997,
+   "diff": 0.030109246702167056,
+   "low": 0.015356197123695547,
+   "high": 0.0457781848885336,
+   "better": 287,
+   "worse": 181,
+   "same": 775,
+   "significant": true
+  },
+  "hybrid-bm25:ndcg@5": {
+   "metric": "ndcg@5",
+   "queries": 1243,
+   "a": 0.5574912935028113,
+   "b": 0.5746395385380006,
+   "diff": 0.017148245035189347,
+   "low": 0.002730705493627701,
+   "high": 0.03152006749684485,
+   "better": 258,
+   "worse": 204,
+   "same": 781,
+   "significant": true
+  },
+  "rerank-hybrid:recall@5": {
+   "metric": "recall@5",
+   "queries": 1243,
+   "a": 0.6562837604873004,
+   "b": 0.6847581376342438,
+   "diff": 0.02847437714694352,
+   "low": 0.009668759061322916,
+   "high": 0.04836119928839148,
+   "better": 130,
+   "worse": 102,
+   "same": 1011,
+   "significant": true
+  },
+  "rerank-hybrid:mrr@10": {
+   "metric": "mrr@10",
+   "queries": 1243,
+   "a": 0.59489713825997,
+   "b": 0.5965917072111763,
+   "diff": 0.0016945689512061163,
+   "low": -0.016820657381385138,
+   "high": 0.02017970209664451,
+   "better": 274,
+   "worse": 231,
+   "same": 738,
+   "significant": false
+  },
+  "rerank-hybrid:ndcg@5": {
+   "metric": "ndcg@5",
+   "queries": 1243,
+   "a": 0.5746395385380006,
+   "b": 0.5866889510178137,
+   "diff": 0.012049412479813134,
+   "low": -0.004391899939240128,
+   "high": 0.029072357192637142,
+   "better": 274,
+   "worse": 240,
+   "same": 729,
+   "significant": false
+  },
+  "rerank-bm25:recall@5": {
+   "metric": "recall@5",
+   "queries": 1243,
+   "a": 0.6516964844398473,
+   "b": 0.6847581376342438,
+   "diff": 0.03306165319439656,
+   "low": 0.01203923581711944,
+   "high": 0.05463188813040117,
+   "better": 159,
+   "worse": 138,
+   "same": 946,
+   "significant": true
+  },
+  "rerank-bm25:mrr@10": {
+   "metric": "mrr@10",
+   "queries": 1243,
+   "a": 0.5647878915578031,
+   "b": 0.5965917072111763,
+   "diff": 0.031803815653373174,
+   "low": 0.01320632409994674,
+   "high": 0.05171918904810288,
+   "better": 337,
+   "worse": 238,
+   "same": 668,
+   "significant": true
+  },
+  "rerank-bm25:ndcg@5": {
+   "metric": "ndcg@5",
+   "queries": 1243,
+   "a": 0.5574912935028113,
+   "b": 0.5866889510178137,
+   "diff": 0.029197657515002483,
+   "low": 0.010205013036311108,
+   "high": 0.04821902538868886,
+   "better": 327,
+   "worse": 268,
+   "same": 648,
+   "significant": true
+  }
+ },
+ "failures": {
+  "counts": {
+   "bm25": {
+    "queries": 1243,
+    "outcomes": {
+     "hit": 888,
+     "not_retrieved": 127,
+     "ranked_below_k": 228
+    },
+    "flags_all": {
+     "many_relevant": 19,
+     "split_span": 36,
+     "reranker_demoted": 0,
+     "reranker_promoted": 0
+    },
+    "flags_among_misses": {
+     "many_relevant": 1,
+     "split_span": 3,
+     "reranker_demoted": 0
+    }
+   },
+   "dense": {
+    "queries": 1243,
+    "outcomes": {
+     "hit": 838,
+     "ranked_below_k": 357,
+     "not_retrieved": 48
+    },
+    "flags_all": {
+     "many_relevant": 19,
+     "split_span": 36,
+     "reranker_demoted": 0,
+     "reranker_promoted": 0
+    },
+    "flags_among_misses": {
+     "many_relevant": 4,
+     "split_span": 9,
+     "reranker_demoted": 0
+    }
+   },
+   "hybrid": {
+    "queries": 1243,
+    "outcomes": {
+     "hit": 899,
+     "ranked_below_k": 318,
+     "not_retrieved": 26
+    },
+    "flags_all": {
+     "many_relevant": 19,
+     "split_span": 36,
+     "reranker_demoted": 0,
+     "reranker_promoted": 0
+    },
+    "flags_among_misses": {
+     "many_relevant": 1,
+     "split_span": 4,
+     "reranker_demoted": 0
+    }
+   },
+   "rerank": {
+    "queries": 1243,
+    "outcomes": {
+     "hit": 937,
+     "not_retrieved": 131,
+     "ranked_below_k": 175
+    },
+    "flags_all": {
+     "many_relevant": 19,
+     "split_span": 36,
+     "reranker_demoted": 66,
+     "reranker_promoted": 104
+    },
+    "flags_among_misses": {
+     "many_relevant": 1,
+     "split_span": 8,
+     "reranker_demoted": 66
+    }
+   }
+  },
+  "confusions": {
+   "bm25": {
+    "top1_wrong": {
+     "unlabelled_chunk": 421,
+     "labelled_for_other_category": 241
+    },
+    "top_pairs": [
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Expiration Date",
+      "count": 21
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Expiration Date",
+      "count": 18
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Effective Date",
+      "count": 10
+     },
+     {
+      "query": "Expiration Date",
+      "retrieved_label": "Post-Termination Services",
+      "count": 8
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Renewal Term",
+      "count": 6
+     },
+     {
+      "query": "Parties",
+      "retrieved_label": "Governing Law",
+      "count": 6
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Renewal Term",
+      "count": 6
+     },
+     {
+      "query": "Document Name",
+      "retrieved_label": "Governing Law",
+      "count": 5
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Governing Law",
+      "count": 5
+     },
+     {
+      "query": "Parties",
+      "retrieved_label": "Anti-Assignment",
+      "count": 5
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Document Name",
+      "count": 4
+     },
+     {
+      "query": "Document Name",
+      "retrieved_label": "Post-Termination Services",
+      "count": 4
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Parties",
+      "count": 4
+     },
+     {
+      "query": "Change Of Control",
+      "retrieved_label": "Anti-Assignment",
+      "count": 4
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Post-Termination Services",
+      "count": 4
+     }
+    ]
+   },
+   "dense": {
+    "top1_wrong": {
+     "unlabelled_chunk": 480,
+     "labelled_for_other_category": 236
+    },
+    "top_pairs": [
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Expiration Date",
+      "count": 35
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Expiration Date",
+      "count": 24
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Effective Date",
+      "count": 16
+     },
+     {
+      "query": "Non-Transferable License",
+      "retrieved_label": "Anti-Assignment",
+      "count": 7
+     },
+     {
+      "query": "Document Name",
+      "retrieved_label": "Expiration Date",
+      "count": 7
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Renewal Term",
+      "count": 6
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Renewal Term",
+      "count": 6
+     },
+     {
+      "query": "License Grant",
+      "retrieved_label": "Anti-Assignment",
+      "count": 6
+     },
+     {
+      "query": "Document Name",
+      "retrieved_label": "Anti-Assignment",
+      "count": 5
+     },
+     {
+      "query": "Audit Rights",
+      "retrieved_label": "Anti-Assignment",
+      "count": 4
+     },
+     {
+      "query": "Volume Restriction",
+      "retrieved_label": "Cap On Liability",
+      "count": 4
+     },
+     {
+      "query": "Parties",
+      "retrieved_label": "Anti-Assignment",
+      "count": 4
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Termination For Convenience",
+      "count": 4
+     },
+     {
+      "query": "Document Name",
+      "retrieved_label": "Agreement Date",
+      "count": 4
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Notice Period To Terminate Renewal",
+      "count": 4
+     }
+    ]
+   },
+   "hybrid": {
+    "top1_wrong": {
+     "unlabelled_chunk": 400,
+     "labelled_for_other_category": 228
+    },
+    "top_pairs": [
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Expiration Date",
+      "count": 32
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Expiration Date",
+      "count": 25
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Effective Date",
+      "count": 14
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Renewal Term",
+      "count": 8
+     },
+     {
+      "query": "Parties",
+      "retrieved_label": "Governing Law",
+      "count": 7
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Renewal Term",
+      "count": 7
+     },
+     {
+      "query": "Parties",
+      "retrieved_label": "Cap On Liability",
+      "count": 7
+     },
+     {
+      "query": "Parties",
+      "retrieved_label": "Anti-Assignment",
+      "count": 6
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Governing Law",
+      "count": 5
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Notice Period To Terminate Renewal",
+      "count": 5
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Parties",
+      "count": 4
+     },
+     {
+      "query": "Volume Restriction",
+      "retrieved_label": "Exclusivity",
+      "count": 4
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Notice Period To Terminate Renewal",
+      "count": 4
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Termination For Convenience",
+      "count": 4
+     },
+     {
+      "query": "Change Of Control",
+      "retrieved_label": "Anti-Assignment",
+      "count": 4
+     }
+    ]
+   },
+   "rerank": {
+    "top1_wrong": {
+     "unlabelled_chunk": 408,
+     "labelled_for_other_category": 236
+    },
+    "top_pairs": [
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Expiration Date",
+      "count": 43
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Expiration Date",
+      "count": 27
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Renewal Term",
+      "count": 12
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Effective Date",
+      "count": 10
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Renewal Term",
+      "count": 9
+     },
+     {
+      "query": "Parties",
+      "retrieved_label": "Anti-Assignment",
+      "count": 8
+     },
+     {
+      "query": "Parties",
+      "retrieved_label": "Governing Law",
+      "count": 6
+     },
+     {
+      "query": "Non-Transferable License",
+      "retrieved_label": "Anti-Assignment",
+      "count": 6
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Notice Period To Terminate Renewal",
+      "count": 6
+     },
+     {
+      "query": "Document Name",
+      "retrieved_label": "Governing Law",
+      "count": 5
+     },
+     {
+      "query": "Agreement Date",
+      "retrieved_label": "Termination For Convenience",
+      "count": 5
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Notice Period To Terminate Renewal",
+      "count": 5
+     },
+     {
+      "query": "Competitive Restriction Exception",
+      "retrieved_label": "Non-Compete",
+      "count": 4
+     },
+     {
+      "query": "Effective Date",
+      "retrieved_label": "Post-Termination Services",
+      "count": 4
+     },
+     {
+      "query": "Volume Restriction",
+      "retrieved_label": "Anti-Assignment",
+      "count": 4
+     }
+    ]
+   }
+  }
+ },
+ "chunking": {
+  "relevant_chunks": 1300,
+  "chunks_in_split": 6437,
+  "relevant_type_share": {
+   "clause": 0.6515384615384615,
+   "clause_part": 0.2653846153846154,
+   "preamble": 0.06384615384615384,
+   "unstructured": 0.019230769230769232
+  },
+  "all_type_share": {
+   "clause": 0.759515302159391,
+   "preamble": 0.0186422246388069,
+   "clause_part": 0.2170265651701103,
+   "unstructured": 0.004815908031691782
+  },
+  "relevant_tokens_median": 183.0,
+  "all_tokens_median": 113,
+  "queries_with_split_span": 36,
+  "hit5_with_split_span": 0.7777777777777778,
+  "queries_without_split_span": 1207,
+  "hit5_without_split_span": 0.7531068765534383,
+  "top1_tokens_median": {
+   "bm25": 177.0,
+   "dense": 135.0,
+   "hybrid": 164.0,
+   "rerank": 159.0
+  }
+ },
+ "dev_vs_test_recall@5": {
+  "random": {
+   "dev_baseline": 0.1400290458361338,
+   "test_baseline": 0.16443288251054455,
+   "dev_optimized": 0.1400290458361338,
+   "test_optimized": 0.16443288251054455
+  },
+  "bm25": {
+   "dev_baseline": 0.5934520896984453,
+   "test_baseline": 0.6006981956097,
+   "dev_optimized": 0.6422792566196356,
+   "test_optimized": 0.6516964844398473
+  },
+  "dense": {
+   "dev_baseline": 0.5386122077630825,
+   "test_baseline": 0.5356047836136332,
+   "dev_optimized": 0.60343931861789,
+   "test_optimized": 0.6077404895988967
+  },
+  "hybrid": {
+   "dev_baseline": 0.61671699089702,
+   "test_baseline": 0.6078397757601297,
+   "dev_optimized": 0.6670846747195144,
+   "test_optimized": 0.6562837604873004
+  },
+  "rerank": {
+   "dev_baseline": 0.5539948612288262,
+   "test_baseline": 0.5383484018439771,
+   "dev_optimized": 0.7027115943661133,
+   "test_optimized": 0.6847581376342438
+  }
+ },
+ "test_corpus_baseline_vs_optimized": {
+  "bm25": {
+   "precision@1": {
+    "metric": "precision@1",
+    "queries": 40,
+    "a": 0.425,
+    "b": 0.5,
+    "diff": 0.075,
+    "low": -0.05,
+    "high": 0.2006249999999966,
+    "better": 5,
+    "worse": 2,
+    "same": 33,
+    "significant": false
+   },
+   "precision@5": {
+    "metric": "precision@5",
+    "queries": 40,
+    "a": 0.445,
+    "b": 0.4450000000000001,
+    "diff": -8.326672684688674e-18,
+    "low": -0.045000000000000005,
+    "high": 0.04999999999999999,
+    "better": 8,
+    "worse": 7,
+    "same": 25,
+    "significant": false
+   },
+   "mrr@10": {
+    "metric": "mrr@10",
+    "queries": 40,
+    "a": 0.5510714285714287,
+    "b": 0.6029464285714285,
+    "diff": 0.051875000000000004,
+    "low": -0.029408482142857142,
+    "high": 0.13732589285714283,
+    "better": 11,
+    "worse": 4,
+    "same": 25,
+    "significant": false
+   },
+   "ndcg@10": {
+    "metric": "ndcg@10",
+    "queries": 40,
+    "a": 0.40441559735502197,
+    "b": 0.4444452216188196,
+    "diff": 0.040029624263797615,
+    "low": 0.016287655744466268,
+    "high": 0.06658483445233436,
+    "better": 22,
+    "worse": 8,
+    "same": 10,
+    "significant": true
+   }
+  },
+  "dense": {
+   "precision@1": {
+    "metric": "precision@1",
+    "queries": 40,
+    "a": 0.425,
+    "b": 0.65,
+    "diff": 0.225,
+    "low": 0.1,
+    "high": 0.375,
+    "better": 9,
+    "worse": 0,
+    "same": 31,
+    "significant": true
+   },
+   "precision@5": {
+    "metric": "precision@5",
+    "queries": 40,
+    "a": 0.43500000000000005,
+    "b": 0.45,
+    "diff": 0.014999999999999996,
+    "low": -0.034999999999999996,
+    "high": 0.06,
+    "better": 10,
+    "worse": 7,
+    "same": 23,
+    "significant": false
+   },
+   "mrr@10": {
+    "metric": "mrr@10",
+    "queries": 40,
+    "a": 0.5766666666666665,
+    "b": 0.7208333333333334,
+    "diff": 0.1441666666666667,
+    "low": 0.06708333333333334,
+    "high": 0.2337604166666666,
+    "better": 14,
+    "worse": 3,
+    "same": 23,
+    "significant": true
+   },
+   "ndcg@10": {
+    "metric": "ndcg@10",
+    "queries": 40,
+    "a": 0.38923936908997203,
+    "b": 0.4436806318513421,
+    "diff": 0.05444126276137,
+    "low": 0.020501619255218012,
+    "high": 0.0869533498345165,
+    "better": 22,
+    "worse": 7,
+    "same": 11,
+    "significant": true
+   }
+  },
+  "hybrid": {
+   "precision@1": {
+    "metric": "precision@1",
+    "queries": 40,
+    "a": 0.625,
+    "b": 0.575,
+    "diff": -0.05,
+    "low": -0.125,
+    "high": 0.0,
+    "better": 0,
+    "worse": 2,
+    "same": 38,
+    "significant": false
+   },
+   "precision@5": {
+    "metric": "precision@5",
+    "queries": 40,
+    "a": 0.52,
+    "b": 0.525,
+    "diff": 0.005000000000000002,
+    "low": -0.03499999999999999,
+    "high": 0.045,
+    "better": 7,
+    "worse": 5,
+    "same": 28,
+    "significant": false
+   },
+   "mrr@10": {
+    "metric": "mrr@10",
+    "queries": 40,
+    "a": 0.711140873015873,
+    "b": 0.6779166666666667,
+    "diff": -0.03322420634920635,
+    "low": -0.07901785714285714,
+    "high": 0.0045843253968253905,
+    "better": 2,
+    "worse": 6,
+    "same": 32,
+    "significant": false
+   },
+   "ndcg@10": {
+    "metric": "ndcg@10",
+    "queries": 40,
+    "a": 0.4960240230679197,
+    "b": 0.4912543023316472,
+    "diff": -0.004769720736272423,
+    "low": -0.026363408977129396,
+    "high": 0.017639821615900976,
+    "better": 13,
+    "worse": 19,
+    "same": 8,
+    "significant": false
+   }
+  },
+  "rerank": {
+   "precision@1": {
+    "metric": "precision@1",
+    "queries": 40,
+    "a": 0.4,
+    "b": 0.675,
+    "diff": 0.275,
+    "low": 0.125,
+    "high": 0.425,
+    "better": 12,
+    "worse": 1,
+    "same": 27,
+    "significant": true
+   },
+   "precision@5": {
+    "metric": "precision@5",
+    "queries": 40,
+    "a": 0.43000000000000005,
+    "b": 0.5349999999999999,
+    "diff": 0.10500000000000001,
+    "low": 0.045000000000000005,
+    "high": 0.175,
+    "better": 14,
+    "worse": 3,
+    "same": 23,
+    "significant": true
+   },
+   "mrr@10": {
+    "metric": "mrr@10",
+    "queries": 40,
+    "a": 0.5438392857142856,
+    "b": 0.7352083333333332,
+    "diff": 0.19136904761904763,
+    "low": 0.0980558035714286,
+    "high": 0.28819047619047616,
+    "better": 16,
+    "worse": 2,
+    "same": 22,
+    "significant": true
+   },
+   "ndcg@10": {
+    "metric": "ndcg@10",
+    "queries": 40,
+    "a": 0.41134687828984084,
+    "b": 0.5180104686423797,
+    "diff": 0.10666359035253876,
+    "low": 0.06942188351852241,
+    "high": 0.1486334598563105,
+    "better": 26,
+    "worse": 6,
+    "same": 8,
+    "significant": true
+   }
+  }
+ },
+ "ann": {
+  "queries": 123,
+  "corpus_vectors": 34264,
+  "k_values": [
+   10,
+   50
+  ],
+  "exact": {
+   "median_ms": 75.97429188899696
+  },
+  "hnsw": {
+   "40": {
+    "median_ms": 3.677833010442555,
+    "ann_recall@10": {
+     "mean": 0.9276422764227642,
+     "min": 0.4,
+     "queries_with_loss": 38
+    },
+    "ann_recall@50": {
+     "mean": 0.9226016260162602,
+     "min": 0.58,
+     "queries_with_loss": 86
+    }
+   },
+   "100": {
+    "median_ms": 3.7750829942524433,
+    "ann_recall@10": {
+     "mean": 0.9617886178861789,
+     "min": 0.5,
+     "queries_with_loss": 23
+    },
+    "ann_recall@50": {
+     "mean": 0.9413008130081301,
+     "min": 0.68,
+     "queries_with_loss": 81
+    }
+   },
+   "200": {
+    "median_ms": 4.687375039793551,
+    "ann_recall@10": {
+     "mean": 0.9788617886178862,
+     "min": 0.5,
+     "queries_with_loss": 15
+    },
+    "ann_recall@50": {
+     "mean": 0.9718699186991869,
+     "min": 0.74,
+     "queries_with_loss": 54
+    }
+   }
+  },
+  "filtered": {
+   "dev split (102 contracts)": {
+    "documents": 102,
+    "exact": {
+     "median_ms": 15.559999970719218
+    },
+    "hnsw": {
+     "40": {
+      "median_ms": 15.125207952223718,
+      "ann_recall@10": {
+       "mean": 1.0,
+       "min": 1.0,
+       "queries_with_loss": 0
+      },
+      "ann_recall@50": {
+       "mean": 1.0,
+       "min": 1.0,
+       "queries_with_loss": 0
+      }
+     },
+     "100": {
+      "median_ms": 14.935959014110267,
+      "ann_recall@10": {
+       "mean": 1.0,
+       "min": 1.0,
+       "queries_with_loss": 0
+      },
+      "ann_recall@50": {
+       "mean": 1.0,
+       "min": 1.0,
+       "queries_with_loss": 0
+      }
+     },
+     "200": {
+      "median_ms": 15.204750001430511,
+      "ann_recall@10": {
+       "mean": 1.0,
+       "min": 1.0,
+       "queries_with_loss": 0
+      },
+      "ann_recall@50": {
+       "mean": 1.0,
+       "min": 1.0,
+       "queries_with_loss": 0
+      }
+     }
+    }
+   }
+  },
+  "plans": {
+   "one contract": {
+    "documents": 1,
+    "plan": "exact (scan + sort by distance)",
+    "plan_head": [
+     "Incremental Sort (actual time=0.301..0.363 rows=43 loops=1)",
+     "  Sort Key: n.cosine_distance, c.chunk_id",
+     "  Presorted Key: n.cosine_distance",
+     "  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 75kB  Peak Memory: 75kB",
+     "  Buffers: shared hit=443",
+     "  CTE nearest",
+     "    ->  Limit (actual time=0.084..0.087 rows=43 loops=1)",
+     "          Buffers: shared hit=142",
+     "          ->  Sort (actual time=0.084..0.085 rows=43 loops=1)",
+     "                Sort Key: ((chunks.embedding <=> '[768 numbers]'::vector))",
+     "                Sort Method: quicksort  Memory: 30kB",
+     "                Buffers: shared hit=142",
+     "                ->  Bitmap Heap Scan on chunks (actual time=0.012..0.079 rows=43 loops=1)",
+     "                      Recheck Cond: (document_id = ANY ('{cuad-2themartcominc-19990826-10-12g-ex-10-10-6700288-ex-10-10-co-branding-agreement-a-bef628b0}'::text[]))"
+    ]
+   },
+   "dev split (102 contracts)": {
+    "documents": 102,
+    "plan": "HNSW index scan (approximate)",
+    "plan_head": [
+     "Incremental Sort (actual time=4.530..5.802 rows=50 loops=1)",
+     "  Sort Key: n.cosine_distance, c.chunk_id",
+     "  Presorted Key: n.cosine_distance",
+     "  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 75kB  Peak Memory: 75kB",
+     "  Buffers: shared hit=4684 read=1296",
+     "  CTE nearest",
+     "    ->  Limit (actual time=1.559..5.375 rows=50 loops=1)",
+     "          Buffers: shared hit=4334 read=1296",
+     "          ->  Index Scan using chunks_embedding_hnsw_idx on chunks (actual time=1.558..5.372 rows=50 loops=1)",
+     "                Order By: (embedding <=> '[768 numbers]'::vector)",
+     "                Filter: ((embedding IS NOT NULL) AND (document_id = ANY ('{cuad-2themartcominc-19990826-10-12g-ex-10-10-6700288-ex-10-10-co-branding-agreement-a-bef628b0,cuad-abilityinc-06-15-2020-ex-4-25-services-agreement,cuad-adurobiotech-inc-06-02-2020-ex-10-7-consulting-agreement-1,cuad-alliancebancorpincofpennsylvania-10-18-2006-ex-1-2-agency-agreement,cuad-ashworthinc-01-29-1999-ex-10-d-promotion-agreement-and-nantz-communications-inc,cuad-aspirityholdingsllc-05-07-2012-ex-10-6-outsourcing-agreement,cuad-atmosenergycorp-11-22-2002-ex-10-17-transportation-service-agreement,cuad-aurasystemsinc-06-16-2010-ex-10-25-strategic-alliance-agreement,cuad-aimmunetherapeuticsinc-20200205-8-k-ex-10-3-11967170-ex-10-3-development-agreeme-140a012e,cuad-apollo-endosurgery-manufacturing-and-supply-agreement,cuad-artaratherapeuticsinc-20200110-8-k-ex-10-5-11943350-ex-10-5-license-agreement,cuad-audibleinc-20001113-10-q-ex-10-32-2599586-ex-10-32-co-branding-agreement-marketi-d39b31ca,cuad-azulsa-20170303-f-1a-ex-10-3-9943903-ex-10-3-maintenance-agreement1,cuad-berkeleylights-inc-06-26-2020-ex-10-12-collaboration-agreement,cuad-bicycletherapeuticsplc-03-10-2020-ex-10-11-service-agreement,cuad-bioceptinc-08-19-2013-ex-10-collaboration-agreement,cuad-blackstonegsolong-shortcreditincomefund-05-11-2020-ex-99-k-1-service-agreement,cuad-ccaindustriesinc-04-14-2014-ex-10-1-outsourcing-agreement,cuad-changepointcorp-03-08-2000-ex-10-6-license-and-hosting-agreement,cuad-chinarecyclingenergycorp-11-14-2013-ex-10-6-cooperation-agreement,cuad-cooltechnologies-inc-10-25-2017-ex-10-71-strategic-alliance-agreement,cuad-curogroupholdingscorp-05-04-2020-ex-10-3-servicing-agreement,cuad-ccrealestateincomefundadv-20181205-pos-8c-ex-99-h-3-11447739-ex-99-h-3-marketing-9accf88f,cuad-cerenceinc-20191002-8-k-ex-10-4-11827494-ex-10-4-intellectual-property-agreement,cuad-cerus-corporation-first-amend-to-supply-and-manufacturing-agreement,cuad-cnspharmaceuticalsinc-20200326-8-k-ex-10-1-12079626-ex-10-1-development-agreemen-75d9b827,cuad-conformisinc-20191101-10-q-ex-10-6-11861402-ex-10-6-development-agreement,cuad-drkoopcominc-04-21-1999-ex-10-28-sponsorship-agreement,cuad-elfbeauty-inc-07-02-2020-ex-10-1-cooperation-agreement,cuad-enterpriseproductspartnerslp-07-08-1998-ex-10-3-transportation-contract,cuad-ecosciencesolutionsinc-20171117-8-k-ex-10-1-10956472-ex-10-1-endorsement-agreeme-aa935e87,cuad-ehaveinc-20190515-20-f-ex-4-44-11678816-ex-4-44-license-agreement-reseller-agree-c9627bec,cuad-embarkcominc-19991008-s-1a-ex-10-10-6487661-ex-10-10-co-branding-agreement,cuad-emeraldhealthbioceuticalsinc-20200218-1-a-ex1a-6-mat-ctrct-11987205-ex1a-6-mat-c-ce2f68e6,cuad-ftenetworks-inc-02-18-2016-ex-99-4-strategic-alliance-agreement,cuad-ferroglobeplc-20150624-f-4a-ex-10-20-9154746-ex-10-20-outsourcing-agreement,cuad-gwg-holdings-inc-orderly-marketing-agreement,cuad-garrettmotioninc-20181001-8-k-ex-2-4-11364532-ex-2-4-intellectual-property-agree-1ecce1a2,cuad-glumobileinc-20070319-s-1a-ex-10-09-436630-ex-10-09-content-license-agreement2,cuad-healthgatedatacorp-11-24-1999-ex-10-1-hosting-and-management-agreement-1,cuad-healthgatedatacorp-11-24-1999-ex-10-1-hosting-and-management-agreement-escrow-ag-f2c20eba,cuad-hubeiminkangpharmaceuticalltd-09-19-2006-ex-10-1-outsourcing-agreement,cuad-hyperionsoftwarecorp-09-28-1994-ex-10-47-exclusive-distributor-agreement,cuad-healthcareintegratedtechnologiesinc-20190812-8-k-ex-10-1-11776966-ex-10-1-resell-f911f596,cuad-inktomicorp-06-08-1998-ex-10-14-software-hosting-agreement,cuad-intelligenthighwaysolutions-inc-01-18-2018-ex-10-1-strategic-alliance-agreement,cuad-imperialgardenresortinc-20161028-drs-on-f-1-ex-10-13-9963189-ex-10-13-outsourcin-d8a76f1c,cuad-inmodeltd-20190729-f-1a-ex-10-9-11743243-ex-10-9-manufacturing-agreement,cuad-jingweiinternationalltd-10-04-2007-ex-10-7-intellectual-property-agreement,cuad-kalloinc-11-03-2011-ex-10-1-strategic-alliance-agreement,cuad-kubient-inc-07-02-2020-ex-10-14-master-services-agreement-part1,cuad-kubient-inc-07-02-2020-ex-10-14-master-services-agreement-part2,cuad-legacyeducationallianceinc-20200330-10-k-ex-10-18-12090678-ex-10-18-development-b9f432ea,cuad-lejuholdingsltd-20140121-drs-on-f-1-ex-10-26-8473102-ex-10-26-content-license-ag-06824271,cuad-lejuholdingsltd-20140121-drs-on-f-1-ex-10-26-8473102-ex-10-26-content-license-ag-3b5ec6d8,cuad-manufacturersservicesltd-06-05-2000-ex-10-14-outsourcing-agreement,cuad-meetgroup-inc-06-29-2017-ex-10-1-cooperation-agreement,cuad-mercatainc-03-09-2000-ex-10-21-sponsorship-agreement,cuad-moelis-co-03-24-2014-ex-10-19-strategic-alliance-agreement,cuad-mplxlp-06-17-2015-ex-10-1-transportation-services-agreement,cuad-mrsfieldsoriginalcookiesinc-01-29-1998-ex-10-franchise-agreement,cuad-midwestenergyemissionscorp-20080604-8-k-ex-10-2-3093976-ex-10-2-content-license-e329a213,cuad-nelnetinc-04-08-2020-ex-1-joint-filing-agreement,cuad-netgear-inc-04-21-2003-ex-10-16-amendment-2-to-the-distribution-agreement,cuad-netzeeinc-11-14-2002-ex-10-3-maintenance-agreement,cuad-neoformainc-19991202-s-1a-ex-10-26-5224521-ex-10-26-co-branding-agreement,cuad-neurobopharmaceuticalsinc-20190903-s-4-ex-10-36-11802165-ex-10-36-manufacturing-ac9fb90d,cuad-ofgbancorp-03-28-2007-ex-10-23-outsourcing-agreement,cuad-on4communicationsinc-07-02-2009-ex-10-1-promotion-agreement,cuad-pfsfunds-06-26-2020-ex-99-h-oth-mat-cont-services-agreement,cuad-papajohnsinternationalinc-20190617-8-k-ex-10-1-11707365-ex-10-1-endorsement-agre-d6d30a57,cuad-pfhospitalitygroupinc-20150923-10-12g-ex-10-1-9266710-ex-10-1-franchise-agreemen-9d922402,cuad-qbiomedinc-04-08-2020-ex-99-1-joint-filing-agreement,cuad-rockymountainchocolatefactory-inc-12-23-2019-ex-10-2-strategic-alliance-agreemen-f8774397,cuad-rangeresourceslouisianainc-20150417-8-k-ex-10-5-9045501-ex-10-5-transportation-a-aad1ed35,cuad-reedsinc-20191113-10-q-ex-10-4-11888303-ex-10-4-development-agreement,cuad-securianfundstrust-05-01-2012-ex-99-28-h-9-net-investment-income-maintenance-agr-90b9ad99,cuad-senmiaotechnologyltd-02-19-2019-ex-10-5-collaboration-agreement,cuad-separateaccountiiofagl-05-02-2011-ex-99-j-4-unconditional-capital-maintenance-ag-11681c0c,cuad-smithelectricvehiclescorp-04-04-2012-ex-10-26-fleet-maintenance-agreement,cuad-sphere3dcorp-06-24-2020-ex-10-12-consulting-agreement,cuad-spienergyco-ltd-03-09-2011-ex-99-5-operations-and-maintenance-agreement,cuad-stampscominc-06-24-1999-ex-10-18-sponsorship-agreement,cuad-startecglobalcommunicationscorp-11-16-1998-ex-10-30-construction-and-maintenance-0bfb94cf,cuad-scansourceinc-20190822-10-k-ex-10-38-11793958-ex-10-38-distributor-agreement2,cuad-simplicityesportsgamingcompany-20181130-8-k-ex-10-1-11444071-ex-10-1-franchise-a-e12bee6c,cuad-smartrxsystemsinc-20180914-1-a-ex1a-6-mat-ctrct-11351705-ex1a-6-mat-ctrct-distri-d0cbb0b7,cuad-soupmaninc-20150814-8-k-ex-10-1-9230148-ex-10-1-franchise-agreement3,cuad-tallgrassenergy-lp-02-20-2020-ex-99-26-joint-filing-agreement,cuad-transmontaignepartnersllc-03-13-2020-ex-10-9-services-agreement,cuad-truenorthenergycorp-02-08-2007-ex-10-1-development-agreement,cuad-upjohninc-20200121-10-12g-ex-2-6-11948692-ex-2-6-manufacturing-agreement-supply-25b3d080,cuad-usioinc-20040428-sb-2-ex-10-11-1723988-ex-10-11-affiliate-agreement-2,cuad-variableseparateaccount-04-30-2014-ex-13-c-unconditional-capital-maintenance-agr-b7fcdbf6,cuad-vaxcyte-inc-05-22-2020-ex-10-19-supply-agreement,cuad-vertexenergyinc-08-14-2014-ex-10-24-operation-and-maintenance-agreement,cuad-visiumtechnologies-inc-10-20-2004-ex-10-20-distributor-agreement,cuad-virtuososurgicalinc-20191227-1-a-ex1a-6-mat-ctrct-11933379-ex1a-6-mat-ctrct-lice-21750cea,cuad-wellsfargomortgagebackedsecurities2006-6trust-05-11-2006-ex-10-3-yield-maintenan-6e109f23,cuad-worldwidestrategiesinc-11-02-2005-ex-10-reseller-agreement,cuad-wppplc-04-30-2020-ex-4-28-service-agreement,cuad-webmdhealthcorp-20050908-s-1a-ex-10-7-1027007-ex-10-7-content-license-agreement}'::text[])))",
+     "                Rows Removed by Filter: 329",
+     "                Buffers: shared hit=4334 read=1296",
+     "  ->  Nested Loop (actual time=1.573..5.765 rows=50 loops=1)"
+    ]
+   },
+   "whole corpus": {
+    "documents": "all",
+    "plan": "HNSW index scan (approximate)",
+    "plan_head": [
+     "Incremental Sort (actual time=1.522..1.715 rows=50 loops=1)",
+     "  Sort Key: n.cosine_distance, c.chunk_id",
+     "  Presorted Key: n.cosine_distance",
+     "  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 73kB  Peak Memory: 73kB",
+     "  Buffers: shared hit=2370 read=63",
+     "  CTE nearest",
+     "    ->  Limit (actual time=1.089..1.275 rows=50 loops=1)",
+     "          Buffers: shared hit=2039 read=44",
+     "          ->  Index Scan using chunks_embedding_hnsw_idx on chunks (actual time=1.088..1.273 rows=50 loops=1)",
+     "                Order By: (embedding <=> '[768 numbers]'::vector)",
+     "                Filter: (embedding IS NOT NULL)",
+     "                Buffers: shared hit=2039 read=44",
+     "  ->  Nested Loop (actual time=1.105..1.694 rows=50 loops=1)",
+     "        Buffers: shared hit=2370 read=63"
+    ]
+   }
+  },
+  "created_utc": "2026-12-17T13:07:28+00:00",
+  "dense_settings": {
+   "hnsw_m": 16,
+   "hnsw_ef_construction": 64,
+   "iterative_scan": "relaxed_order",
+   "configured_ef_search": 100
+  }
+ }
+}

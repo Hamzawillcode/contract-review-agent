@@ -1,0 +1,20 @@
+# E11 - BM25 stopword handling, including legal negations.
+# Starting point: E01 BM25 (stopwords = "en": bm25s' 33-word list, which removes "no" and "not").
+# Why: "shall NOT compete", "covenant NOT to sue", "NO assignment without consent" - the negation
+# can be the whole point of a clause. Variants: keep "no"/"not" (en_keep_negations), or remove
+# nothing (""). Only the stopword list changes; k1 = 1.2, b = 0.75 (E10 kept the defaults).
+
+[experiment]
+id = "E11"
+name = "bm25-stopwords"
+question = "Does keeping negations (or all stopwords) change BM25 clause retrieval?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["bm25"]
+warmup = 5
+
+[sweep]
+"bm25.stopwords" = ["en_keep_negations", ""]

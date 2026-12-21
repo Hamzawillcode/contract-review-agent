@@ -1,0 +1,23 @@
+# E10 - BM25 saturation (k1) and length normalisation (b), 5 x 4 grid.
+# Starting point: E01 (formulation = category_description) with Lucene defaults k1 = 1.2, b = 0.75.
+# Why: the defaults were tuned on web/news text. Contract chunks are capped at 400 tokens and
+# repeat legal terms ("Licensee", "Agreement") many times, so the best saturation and length
+# penalty may differ. Only BM25 runs (A); the index is rebuilt in memory for each grid point.
+# Decision: best grid point by BM25 Recall@5, kept only if its paired 95% interval vs
+# k1 = 1.2, b = 0.75 (E01 bm25) is above zero, then confirmed in the hybrid and reranked pipeline.
+
+[experiment]
+id = "E10"
+name = "bm25-grid"
+question = "Do other BM25 k1 / b values rank contract clauses better than the Lucene defaults?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["bm25"]
+warmup = 5
+
+[sweep]
+"bm25.k1" = [0.5, 0.9, 1.2, 1.6, 2.0]
+"bm25.b" = [0.25, 0.5, 0.75, 1.0]

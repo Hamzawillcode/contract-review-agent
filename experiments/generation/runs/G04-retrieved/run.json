@@ -1,0 +1,115 @@
+{
+ "run_id": "G04-retrieved",
+ "config": {
+  "id": "G04",
+  "title": "G00 + enforce: drop citations that fail the quote check, then unsupported claims",
+  "split": "dev",
+  "evidence": [
+   "oracle",
+   "retrieved"
+  ],
+  "retrieved_k": 5,
+  "hypothesis": "Removing claims whose quotes are not found in the evidence raises quote accuracy and faithfulness to the evidence, and turns answers that rest only on fabricated quotes into abstentions (fewer unsupported answers), at the cost of some correct answers whose quotes were merely misquoted.",
+  "change": "generator.verification_policy: report -> enforce",
+  "overrides": {
+   "generator": {
+    "prompt_version": "v1-baseline",
+    "output_mode": "prompt",
+    "verification_policy": "enforce"
+   },
+   "reflection": {
+    "mode": "off"
+   },
+   "context": {
+    "order": "given",
+    "include_headings": true,
+    "include_pages": true,
+    "include_document_title": false,
+    "remove_overlap": false
+   }
+  },
+  "limit": null,
+  "path": "experiments/generation/configs/G04_enforce.toml"
+ },
+ "evidence_setting": "retrieved",
+ "split": "dev",
+ "status": "complete",
+ "examples": 161,
+ "recorded": 161,
+ "errors": 0,
+ "settings": {
+  "llm": {
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "temperature": 0.2,
+   "max_output_tokens": 2048,
+   "thinking_budget": 0,
+   "thinking_level": "",
+   "seed": 1234,
+   "timeout_seconds": 120,
+   "max_retries": 6,
+   "max_concurrency": 4,
+   "requests_per_minute": 0,
+   "cache_dir": "data/cache/llm"
+  },
+  "context": {
+   "order": "given",
+   "include_headings": true,
+   "include_pages": true,
+   "include_document_title": false,
+   "remove_overlap": false,
+   "max_context_tokens": 12000
+  },
+  "generator": {
+   "prompt_version": "v1-baseline",
+   "output_mode": "prompt",
+   "verification_policy": "enforce"
+  },
+  "reflection": {
+   "mode": "off",
+   "max_revisions": 1
+  }
+ },
+ "settings_fingerprint": "cd9a1ac09f969d42",
+ "model": "gemini-2.5-flash",
+ "served_model_versions": {
+  "gemini-3.5-flash-lite": 161
+ },
+ "prompts": {
+  "generate": {
+   "version": "v1-baseline",
+   "sha256": "cc527e4637be23d6120b14e6efc6ff1a1eda003d877d1bb5d553181f3525fe42"
+  },
+  "revise": {
+   "version": "revise-v1",
+   "sha256": "957402421ab008e48f3d3816d98890963bc8902c054538d01b7e508ac087960b"
+  },
+  "critique": {
+   "version": "critique-v1",
+   "sha256": "7dc909e4c4548c39dc285e4cc251e206ba845207e81ea9c3eb4fef685ca30488"
+  }
+ },
+ "schema_version": "grounded-answer-v1",
+ "dataset": {
+  "dir": "data/eval/cuad_generation_v1",
+  "card_files_sha256": {
+   "inputs.jsonl": "0c883ec06617193e84c73c64a1dd042655b840b0bee4df25502a87b285bd925a",
+   "evidence.jsonl": "6a63f00fb93eb11a115a8cf1991a7e1776aef2620a15a456eaf14899a1c7be88",
+   "references.jsonl": "0dee4045c7a9230c3ee895992be710e19060fa2b375b4df49a0209a77721aeae",
+   "retrieval_trace.jsonl": "abd7ab294cc86ba93033fa6881eb7244b89e24c1aa91321fa351c24ae0dddb47"
+  }
+ },
+ "cache": {
+  "hits": 322,
+  "misses": 0
+ },
+ "session_seconds": 0.15,
+ "finished_at": "2026-12-17T22:08:22+00:00",
+ "environment": {
+  "python": "3.13.18",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "google-genai": "3.11.1",
+  "pydantic": "2.14.4",
+  "sentence-transformers": "6.3.0"
+ }
+}

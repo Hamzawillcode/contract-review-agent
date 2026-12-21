@@ -1,0 +1,23 @@
+# Experiment 4c: context size. One factor changed from G02: 10 retrieved chunks instead of 5.
+id = "G03c"
+title = "G02 with the top 10 retrieved chunks instead of the top 5"
+split = "dev"
+evidence = ["retrieved"]
+retrieved_k = 10
+hypothesis = "More chunks raise evidence coverage (dev Hit@5 0.711 -> Hit@10 0.826), so fewer abstentions on answerable questions and higher correctness, at about twice the input tokens and some extra latency; distractors may lower faithfulness slightly."
+change = "retrieved_k: 5 -> 10"
+
+[overrides.generator]
+prompt_version = "v2-grounded"
+output_mode = "schema"
+verification_policy = "report"
+
+[overrides.reflection]
+mode = "off"
+
+[overrides.context]
+order = "given"
+include_headings = true
+include_pages = true
+include_document_title = false
+remove_overlap = false

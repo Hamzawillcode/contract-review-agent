@@ -1,0 +1,18 @@
+# E31 - RRF list weights. BM25 keeps weight 1.0; the dense list's weight varies.
+# Starting point: E01 (both 1.0). Why: on dev, BM25 alone beats dense alone (E01: Recall@5
+# 0.642 vs 0.603), so giving the lists unequal weight might help. Only hybrid (C) is scored.
+
+[experiment]
+id = "E31"
+name = "rrf-weights"
+question = "Does weighting BM25 and dense unequally in RRF improve the fused ranking?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["hybrid"]
+warmup = 10
+
+[sweep]
+"hybrid.dense_weight" = [0.5, 0.75, 1.5]

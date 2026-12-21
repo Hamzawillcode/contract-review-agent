@@ -1,0 +1,218 @@
+{
+ "experiment": {
+  "id": "E32",
+  "name": "candidate-depth_bm25_top_k-20_dense_top_k-10",
+  "question": "Does the candidate depth per retriever change the fused ranking?",
+  "sweep": {
+   "hybrid.bm25_top_k": 20,
+   "hybrid.dense_top_k": 10
+  }
+ },
+ "eval": {
+  "split": "dev",
+  "setting": "contract",
+  "formulation": "category_description",
+  "formulation_description": "rule-based rewrite of the CUAD question: '<category>. <description>' (template words removed)",
+  "systems": [
+   "hybrid"
+  ],
+  "warmup": 10,
+  "limit": 0,
+  "queries": 1372,
+  "skipped": {
+   "no_relevant_chunk": 0
+  },
+  "metrics": [
+   "recall@1",
+   "recall@3",
+   "recall@5",
+   "recall@10",
+   "hit@1",
+   "hit@5",
+   "mrr@10",
+   "ndcg@5",
+   "ndcg@10",
+   "span_recall@5"
+  ],
+  "primary_metric": "recall@5",
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 0,
+   "cluster": "contract"
+  }
+ },
+ "config_file": "experiments/retrieval/configs/E32_candidate-depth_dev.toml",
+ "overrides": {
+  "hybrid": {
+   "bm25_top_k": 20,
+   "dense_top_k": 10
+  }
+ },
+ "settings": {
+  "root": "/Users/hamzarouf/Desktop/contract-review-agent",
+  "paths": {
+   "cuad_json": "data/raw/cuad_v1/CUAD_v1/CUAD_v1.json",
+   "bm25_index_dir": "data/indexes/bm25"
+  },
+  "chunking": {
+   "max_tokens": 400,
+   "overlap_tokens": 50,
+   "min_tokens": 12,
+   "token_counter": "embedding_model",
+   "include_heading_in_index_text": true
+  },
+  "bm25": {
+   "method": "lucene",
+   "k1": 1.2,
+   "b": 0.75,
+   "stemmer": "english",
+   "stopwords": "en"
+  },
+  "embedding": {
+   "model_name": "BAAI/bge-base-en-v1.5",
+   "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+   "dimension": 768,
+   "query_prefix": "Represent this sentence for searching relevant passages: ",
+   "document_prefix": "",
+   "normalize": true,
+   "batch_size": 32,
+   "device": "auto"
+  },
+  "dense": {
+   "distance": "cosine",
+   "hnsw_m": 16,
+   "hnsw_ef_construction": 64,
+   "hnsw_ef_search": 100,
+   "iterative_scan": "relaxed_order",
+   "exact_search": false
+  },
+  "hybrid": {
+   "bm25_top_k": 20,
+   "dense_top_k": 10,
+   "rrf_k": 60,
+   "bm25_weight": 1.0,
+   "dense_weight": 1.0
+  },
+  "rerank": {
+   "model_name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+   "candidates": 30,
+   "top_k": 5,
+   "batch_size": 16,
+   "max_length": 512,
+   "device": "auto"
+  },
+  "output": {
+   "top_k": 10,
+   "preview_chars": 160
+  }
+ },
+ "dataset": {
+  "dir": "data/eval/cuad_retrieval_v1",
+  "version": "cuad-retrieval-v1",
+  "files_sha256": {
+   "queries.jsonl": "dc7a1e293cc60e8963e18d97defa64d56afdbbe576240e755ebe6fb5be1b54d4",
+   "ground_truth.jsonl": "a3d42340c47790ca3ccf456cec1121482ae3b19e38890aed2206a9342cb88aef"
+  },
+  "split_sha256": "d0b594500018af32279bc8118815b7b2d179c8e02b59520c6ee6df1032132dfe",
+  "split_seed": 20261217,
+  "relevance_rule": "relevance-v1: binary; relevant iff the chunk overlaps >= 1 character of an expert answer span"
+ },
+ "indexes": {
+  "corpus_fingerprint": "34264:63798ca4d0b63be21b790425c671092e",
+  "documents": 510,
+  "chunker_fingerprints": [
+   "ff2e4ee0e7f9"
+  ],
+  "embedding_config_in_db": {
+   "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+   "dimension": 768,
+   "normalize": true,
+   "model_name": "BAAI/bge-base-en-v1.5",
+   "query_prefix": "Represent this sentence for searching relevant passages: ",
+   "max_seq_length": 512,
+   "document_prefix": ""
+  },
+  "bm25_manifest": {
+   "format_version": 1,
+   "corpus_fingerprint": "34264:63798ca4d0b63be21b790425c671092e",
+   "num_chunks": 34264,
+   "vocabulary_size": 23701,
+   "avg_tokens_per_chunk": 77.41,
+   "bm25": {
+    "method": "lucene",
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "analyzer": {
+    "pattern": "(?u)\\b\\w\\w+\\b",
+    "stopwords": "en",
+    "stemmer": "english"
+   },
+   "build_seconds": 1.44
+  },
+  "bm25_source": "disk"
+ },
+ "environment": {
+  "git_commit": null,
+  "git_note": "repository has no commits yet; use code_sha256 to identify the code",
+  "git_changed_paths": 18,
+  "code_sha256": "1cc0d574b12656f62c71f385b603fdc3524e1e466f077fe114c77d20ec4c2e5f",
+  "python": "3.13.18",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu": "Apple M4",
+  "cpu_count": 10,
+  "memory_gb": 17.2,
+  "embedding_device": "mps",
+  "reranker_device": null,
+  "packages": {
+   "bm25s": "0.3.17",
+   "PyStemmer": "3.2.1",
+   "sentence-transformers": "6.3.0",
+   "transformers": "5.27.1",
+   "torch": "2.15.0",
+   "numpy": "2.5.5",
+   "psycopg": "3.3.10",
+   "pgvector": "0.5.1",
+   "scipy": "1.18.1"
+  },
+  "postgres": "17.8 (Debian 17.8-1.pgdg12+1)",
+  "pgvector": "0.8.1"
+ },
+ "timing": {
+  "started_utc": "2026-12-17T12:32:53+00:00",
+  "wall_seconds": 51.1,
+  "load_seconds": {
+   "bm25_index": 0.20428258401807398,
+   "embedding_model": 1.8784191249869764
+  },
+  "cold_first_query_ms": 43.11766708269715,
+  "warmup_queries": 10,
+  "measured_queries": 1372,
+  "stage_latency": {
+   "bm25": {
+    "median": 4.089645459316671,
+    "p95": 6.200274865841494,
+    "mean": 4.225613885785184
+   },
+   "dense": {
+    "median": 29.282478499226272,
+    "p95": 41.792558069573715,
+    "mean": 30.301498394437765
+   },
+   "fusion": {
+    "median": 0.24520844453945756,
+    "p95": 0.39413930498994887,
+    "mean": 0.2478486871884446
+   },
+   "counts_mean": {
+    "bm25": 17.36516034985423,
+    "dense": 9.799562682215743,
+    "found_by_both": 6.220845481049563,
+    "fused": 20.943877551020407
+   },
+   "truncated_pairs_total": 0
+  }
+ }
+}

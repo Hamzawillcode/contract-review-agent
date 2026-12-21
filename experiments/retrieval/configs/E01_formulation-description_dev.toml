@@ -1,0 +1,23 @@
+# E01 - Query formulation: remove CUAD's template words, keep "<category>. <description>".
+# Problem: every CUAD question starts with the same 20+ words ("Highlight the parts (if any)
+# of this contract related to ... that should be reviewed by a lawyer. Details:"). Those words
+# carry no information about the clause, but BM25 still scores them and the embedding and
+# cross-encoder still read them.
+# Change: eval.formulation only. Everything else = E00.
+
+[experiment]
+id = "E01"
+name = "formulation-description"
+question = "Does removing CUAD's template boilerplate from the query improve retrieval?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["bm25", "dense", "hybrid", "rerank"]
+warmup = 10
+
+# Pinned after Phase 1.2 changed the default in config/retrieval.toml from 30 to 20 (E40).
+# This run used 30 (recorded in its run.json); the pin keeps a rerun identical.
+[overrides.rerank]
+candidates = 30

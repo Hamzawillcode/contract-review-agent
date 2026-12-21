@@ -1,0 +1,22 @@
+# E91 - FINAL TEST: the configuration retained after tuning on dev, on the held-out test split
+# (CUAD's official 102 test contracts). Run once, after all tuning on dev was finished.
+#
+# Retained changes (all decided on dev only):
+#   E01  query formulation "category_description" ('<category>. <description>', CUAD template words
+#        removed) instead of the verbatim CUAD question
+#   E40  cross-encoder re-scores 20 fused candidates instead of 30 (now the default in
+#        config/retrieval.toml, so no override is needed here)
+# Everything else is the Phase 1.1 configuration: BM25 k1 = 1.2, b = 0.75, Snowball stemming,
+# English stopwords; BGE with its query instruction; RRF k = 60, weights 1 / 1, depth 50 / 50.
+
+[experiment]
+id = "E91"
+name = "optimized"
+question = "Final held-out result for the configuration retained after dev tuning."
+
+[eval]
+split = "test"
+setting = "contract"
+formulation = "category_description"
+systems = ["bm25", "dense", "hybrid", "rerank"]
+warmup = 10

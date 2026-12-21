@@ -1,0 +1,22 @@
+# E20 - Dense retrieval without BGE's query instruction.
+# Starting point: E01 (formulation = category_description), query_prefix =
+# "Represent this sentence for searching relevant passages: ".
+# Why: BGE's authors recommend the instruction for short queries; our queries are now a
+# category name plus a one-sentence definition. Query-side only: stored vectors are unchanged
+# (the consistency check allows a different query_prefix and logs a warning).
+# Decision: kept if dense Recall@5 improves significantly vs E01 dense.
+
+[experiment]
+id = "E20"
+name = "dense-no-instruction"
+question = "Does the BGE query instruction help on clause-definition queries?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["dense"]
+warmup = 10
+
+[overrides.embedding]
+query_prefix = ""

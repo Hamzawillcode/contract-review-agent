@@ -1,0 +1,23 @@
+# Experiment 4a: context preparation. One factor changed from G02: section headings hidden.
+id = "G03a"
+title = "G02 without section headings in the excerpt headers"
+split = "dev"
+evidence = ["oracle", "retrieved"]
+retrieved_k = 5
+hypothesis = "Headings help the model locate and interpret clauses (e.g. 'Termination' vs 'Term'); removing them lowers correctness slightly and saves a few tokens."
+change = "context.include_headings: true -> false"
+
+[overrides.generator]
+prompt_version = "v2-grounded"
+output_mode = "schema"
+verification_policy = "report"
+
+[overrides.reflection]
+mode = "off"
+
+[overrides.context]
+order = "given"
+include_headings = false
+include_pages = true
+include_document_title = false
+remove_overlap = false

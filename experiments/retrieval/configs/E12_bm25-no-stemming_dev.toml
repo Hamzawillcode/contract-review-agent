@@ -1,0 +1,19 @@
+# E12 - BM25 without Snowball stemming.
+# Starting point: E01 BM25 (stemmer = "english": terminate / termination / terminated -> "termin").
+# Why: stemming merges word forms, which helps recall but can merge legally different words
+# ("assign" / "assignment" / "assignee"). Only the stemmer changes.
+
+[experiment]
+id = "E12"
+name = "bm25-no-stemming"
+question = "Does Snowball stemming help BM25 on contract clauses?"
+
+[eval]
+split = "dev"
+setting = "contract"
+formulation = "category_description"
+systems = ["bm25"]
+warmup = 5
+
+[overrides.bm25]
+stemmer = ""

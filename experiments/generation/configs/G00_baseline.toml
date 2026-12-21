@@ -1,0 +1,23 @@
+# Experiment 1: baseline generator. A typical first attempt, measured before any optimization.
+id = "G00"
+title = "baseline: v1 prompt, JSON requested in the prompt (no schema), default context"
+split = "dev"
+evidence = ["oracle", "retrieved"]
+retrieved_k = 5
+hypothesis = "A short generic prompt already answers most oracle questions, but cites and quotes inconsistently, rarely abstains on retrieval misses, and sometimes returns unparseable JSON."
+change = "none (reference point)"
+
+[overrides.generator]
+prompt_version = "v1-baseline"
+output_mode = "prompt"
+verification_policy = "report"
+
+[overrides.reflection]
+mode = "off"
+
+[overrides.context]
+order = "given"
+include_headings = true
+include_pages = true
+include_document_title = false
+remove_overlap = false
